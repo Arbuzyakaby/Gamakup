@@ -17,6 +17,8 @@
     cottonDark: '#8C6A37',
     wood: '#8A5A33',
     woodLight: '#C9A36B',
+    linen: '#E9DFC8',
+    cranberry: '#B3262E',
   };
 
   /* Where to send orders. Put a form backend URL here (Formspree, Getform,
@@ -112,8 +114,12 @@
         this.bandBack = layer();
         this.shadeEl = make('path', { fill: C.indigo, opacity: 0.18 }, this.g.bed);
         this.threadBack = make('path', { fill: 'none', stroke: s.thread || 'none', 'stroke-width': 1.2, opacity: 0.55 }, this.g.bed);
+        this.ornBack = make('path', { fill: s.ornament ? s.ornament.c : 'none', 'fill-rule': 'evenodd' }, this.g.bed);
         this.bandFront = layer();
         this.threadFront = make('path', { fill: 'none', stroke: s.thread || 'none', 'stroke-width': 1.2, opacity: 0.7 }, this.g.bed);
+        this.ornFront = make('path', { fill: s.ornament ? s.ornament.c : 'none', 'fill-rule': 'evenodd' }, this.g.bed);
+        // keep the shade above the far-wall ornament
+        this.g.bed.insertBefore(this.ornBack, this.shadeEl);
       }
     }
 
@@ -334,6 +340,26 @@
         this.threadBack.setAttribute('d', back);
         this.threadFront.setAttribute('d', front);
       }
+      // Rhombus ornament (Belarusian towel pattern): a diamond with a diamond cut out of it
+      if (this.s.ornament) {
+        let back = '', front = '';
+        const P = (u, v) => pt(this.P(u, v, t));
+        for (const row of this.s.ornament.rows) {
+          const { va, vb, n } = row;
+          const vm = (va + vb) / 2, du = 1 / n;
+          let d = '';
+          for (let k = 0; k < n; k++) {
+            const u0 = k * du, uc = u0 + du / 2;
+            if (uc < 0.1 || uc > 0.9) continue;
+            const qa = vm + (va - vm) * 0.45, qb = vm + (vb - vm) * 0.45;
+            d += `M${P(u0 + du * 0.06, vm)}L${P(uc, va)}L${P(u0 + du * 0.94, vm)}L${P(uc, vb)}Z`;
+            d += `M${P(uc - du * 0.2, vm)}L${P(uc, qa)}L${P(uc + du * 0.2, vm)}L${P(uc, qb)}Z`;
+          }
+          if (vm < 0.5) back += d; else front += d;
+        }
+        this.ornBack.setAttribute('d', back);
+        this.ornFront.setAttribute('d', front);
+      }
     }
   }
 
@@ -376,6 +402,18 @@
         persp: 0.9, depth: 0.1,
         bands: [{ c: C.indigo, f: 1 }],
         thread: C.paper, threads: [0.08, 0.11, 0.3, 0.4, 0.44, 0.48, 0.52, 0.56, 0.6, 0.7, 0.89, 0.92],
+      },
+    },
+    naroch: {
+      layout: modelLayout({ sag: 0.32 * 360, width: 0.36 * 360 }),
+      style: {
+        cord: C.cottonDark, edge: C.cranberry, ring: C.cottonDark, rope: C.cottonDark, tassel: C.cranberry, tasselWidth: 2,
+        persp: 0.75, depth: 0.16,
+        bands: [
+          { c: C.cranberry, f: 0.5 }, { c: C.linen, f: 0.4 }, { c: C.cranberry, f: 0.15 }, { c: C.linen, f: 8 },
+          { c: C.cranberry, f: 0.15 }, { c: C.linen, f: 0.4 }, { c: C.cranberry, f: 0.5 },
+        ],
+        ornament: { c: C.cranberry, rows: [{ va: 0.17, vb: 0.33, n: 15 }, { va: 0.67, vb: 0.83, n: 15 }] },
       },
     },
     hanoi: {
@@ -501,7 +539,7 @@
   const form = document.getElementById('order-form');
   const status = document.getElementById('form-status');
   const modelSelect = document.getElementById('order-model');
-  const names = { mekong: 'Меконг', hoian: 'Хойан', halong: 'Халонг', sapa: 'Сапа', hanoi: 'Ханой' };
+  const names = { mekong: 'Меконг', hoian: 'Хойан', halong: 'Халонг', sapa: 'Сапа', hanoi: 'Ханой', naroch: 'Нарочь' };
 
   document.querySelectorAll('[data-order]').forEach((a) => {
     a.addEventListener('click', () => {

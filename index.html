@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gamakup — гамаки из Вьетнама с доставкой по Беларуси</title>
-  <meta name="description" content="Вьетнамские гамаки ручного плетения: пять моделей, склад в Минске, доставка по всей Беларуси за 1–3 дня.">
+  <meta name="description" content="Вьетнамские гамаки ручного плетения: шесть моделей, склад в Минске, доставка по всей Беларуси за 1–3 дня.">
   <meta name="theme-color" content="#E3ECE5">
   <meta property="og:title" content="Gamakup — гамаки из Вьетнама">
-  <meta property="og:description" content="Пять моделей вьетнамских гамаков с доставкой по Беларуси.">
+  <meta property="og:description" content="Шесть моделей вьетнамских гамаков с доставкой по Беларуси.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,7 +39,7 @@
       <svg class="hero-hammock" id="hero-hammock" aria-hidden="true"></svg>
       <div class="hero-copy">
         <h1 id="hero-title">Гамаки из Вьетнама, сплетённые вручную</h1>
-        <p class="hero-lead">Пять моделей: от хлопковой сетки до гамака на складной стойке. Держим их на складе в Минске и привозим по всей Беларуси за 1–3 дня.</p>
+        <p class="hero-lead">Шесть моделей: от хлопковой сетки до гамака на складной стойке. Держим их на складе в Минске и привозим по всей Беларуси за 1–3 дня.</p>
         <div class="hero-actions">
           <a class="btn" href="#models">Выбрать гамак</a>
           <p class="hero-price">от 129 BYN</p>
@@ -50,7 +50,7 @@
     <section class="models" id="models" aria-labelledby="models-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="models-title">Пять моделей</h2>
+          <h2 id="models-title">Шесть моделей</h2>
           <p>Сетка, ткань, планки или стойка. Выберите, где будете отдыхать, и мы подскажем размер.</p>
         </div>
 
@@ -80,6 +80,11 @@
               <span class="tab-swatch" style="--sw:#C8456A"></span>
               <span class="tab-name">Ханой</span>
               <span class="tab-price">349 BYN</span>
+            </button>
+            <button class="tab" role="tab" id="tab-naroch" aria-controls="panel-naroch" aria-selected="false" tabindex="-1" data-model="naroch">
+              <span class="tab-swatch" style="--sw:#B3262E"></span>
+              <span class="tab-name">Нарочь</span>
+              <span class="tab-price">279 BYN</span>
             </button>
           </div>
 
@@ -190,6 +195,29 @@
                   <div><dt>Нагрузка</dt><dd>до 130 кг</dd></div>
                   <div><dt>Материал</dt><dd>сталь, нейлоновая сетка</dd></div>
                   <div><dt>Вес</dt><dd>7,5 кг</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <article class="panel" role="tabpanel" id="panel-naroch" aria-labelledby="tab-naroch" hidden>
+              <svg class="model-art" data-model="naroch" viewBox="0 0 640 360" role="img" aria-label="Гамак Нарочь из льняной ткани с красным белорусским орнаментом"></svg>
+              <div class="panel-body">
+                <div class="panel-main">
+                  <h3>Нарочь</h3>
+                  <p class="kind">Сделан во Вьетнаме специально для Беларуси</p>
+                  <p>На ткани красный ромбовый орнамент, как на рушнике. В комплекте москитная сетка: у озёр и в лесу без неё не полежишь. Ткань пропитана от сырости, поэтому гамак не отсыревает от утренней росы.</p>
+                  <div class="buy">
+                    <p class="price">279 BYN</p>
+                    <a class="btn" href="#order" data-order="naroch">Заказать «Нарочь»</a>
+                  </div>
+                </div>
+                <dl class="specs">
+                  <div><dt>Длина с кольцами</dt><dd>300 см</dd></div>
+                  <div><dt>Ширина ложа</dt><dd>150 см</dd></div>
+                  <div><dt>Нагрузка</dt><dd>до 180 кг</dd></div>
+                  <div><dt>Материал</dt><dd>хлопок с льном, пропитка от влаги</dd></div>
+                  <div><dt>В комплекте</dt><dd>москитная сетка, чехол</dd></div>
+                  <div><dt>Вес</dt><dd>2,2 кг</dd></div>
                 </dl>
               </div>
             </article>
@@ -318,6 +346,7 @@
               <option value="Халонг">Халонг, 159 BYN</option>
               <option value="Сапа">Сапа, 239 BYN</option>
               <option value="Ханой">Ханой, 349 BYN</option>
+              <option value="Нарочь">Нарочь, 279 BYN</option>
             </select>
           </label>
           <label class="field">
