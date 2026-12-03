@@ -462,7 +462,7 @@
     halong: { name: 'Халонг', kind: 'Сетка из нейлона', price: 159, length: 270, load: 160, drop: 0.3, hang: [2.8, 3.4],
       why: 'Не боится дождя и солнца, сохнет за час и весит меньше килограмма.' },
     sapa: { name: 'Сапа', kind: 'Ткань индиго с деревянными планками', price: 239, length: 310, load: 200, drop: 0.2, hang: [3.5, 4],
-      why: 'Планки держат ложе раскрытым: лежите ровно, а нагрузка до 200 кг.' },
+      why: 'Планки держат ложе раскрытым: лежите ровно, а нагрузка до 200\u00a0кг.' },
     hanoi: { name: 'Ханой', kind: 'Сетка на складной стойке', price: 349, length: 230, load: 130, stand: true,
       why: 'Своя стойка: деревья и крюки не нужны, хватит места на балконе.' },
     naroch: { name: 'Нарочь', kind: 'Сделан во Вьетнаме специально для Беларуси', price: 279, length: 300, load: 180, drop: 0.28, hang: [3.2, 3.8],
@@ -506,7 +506,7 @@
     ],
     hanoi: [
       { id: 'lotus', name: 'Рама лотос', swatch: [C.lotus], style: {} },
-      { id: 'indigo', name: 'Рама индиго', swatch: [C.indigo], style: { frame: C.indigo, cord: C.jade, edge: C.jade } },
+      { id: 'indigo', name: 'Рама индиго', swatch: [C.indigo], style: { frame: C.indigo } },
       { id: 'jade', name: 'Рама нефрит', swatch: [C.jade], style: { frame: C.jade } },
     ],
     naroch: [
@@ -564,6 +564,13 @@
   });
 
   const tabs = [...document.querySelectorAll('.tab')];
+  const tablist = document.querySelector('.catalog-list');
+  if (tablist) {
+    const narrow = window.matchMedia('(max-width: 860px)');
+    const orient = () => tablist.setAttribute('aria-orientation', narrow.matches ? 'horizontal' : 'vertical');
+    narrow.addEventListener('change', orient);
+    orient();
+  }
   const headerEl = document.querySelector('.site-header');
   const select = (tab, { focus = false, updateHash = true, reveal = false } = {}) => {
     tabs.forEach((t) => {
@@ -681,7 +688,7 @@
       q: 'Где будете отдыхать?',
       options: [
         { label: 'В саду или на даче', note: 'Есть деревья или столбы', score: { mekong: 2, hoian: 2, sapa: 2, naroch: 1, halong: 1 } },
-        { label: 'На балконе или в квартире', note: 'Деревьев нет', score: { hanoi: 5, mekong: 1, hoian: 1 } },
+        { label: 'На балконе или в квартире', note: 'Деревьев нет', score: { hanoi: 5, mekong: 1, hoian: 1 }, needsHooks: true },
         { label: 'На природе', note: 'Лес, озеро, поход', score: { naroch: 3, halong: 3, mekong: 1 } },
         { label: 'На веранде или в беседке', note: 'Под крышей', score: { hoian: 2, sapa: 2, mekong: 1, hanoi: 1 } },
       ],
@@ -690,7 +697,7 @@
       q: 'Сколько человек будет лежать?',
       options: [
         { label: 'Один', note: 'Только я', score: { mekong: 1, halong: 1, hanoi: 1 } },
-        { label: 'Двое', note: 'Или взрослый с ребёнком', score: { hoian: 3, sapa: 3, naroch: 1, mekong: -1, halong: -2, hanoi: -4 } },
+        { label: 'Двое', note: 'Или взрослый с ребёнком', score: { hoian: 3, sapa: 3, naroch: 1 }, exclude: ['mekong', 'halong', 'hanoi'] },
       ],
     },
     {
@@ -705,8 +712,8 @@
     {
       q: 'На какую сумму рассчитываете?',
       options: [
-        { label: 'До 200 BYN', note: '', score: { mekong: 2, halong: 2, hoian: 1, sapa: -3, naroch: -3, hanoi: -4 } },
-        { label: 'До 300 BYN', note: '', score: { sapa: 1, naroch: 1, hanoi: -2 } },
+        { label: 'До 200 BYN', note: '', score: {}, maxPrice: 200 },
+        { label: 'До 300 BYN', note: '', score: {}, maxPrice: 300 },
         { label: 'Не важно', note: 'Главное — чтобы подошёл', score: {} },
       ],
     },
@@ -724,14 +731,21 @@
       return n;
     };
 
+    /* Scores rank the models; budget and "two people" are hard limits.
+       If the limits leave fewer than two models, the closest ones fill in. */
     const rank = () => {
       const score = Object.fromEntries(Object.keys(MODELS).map((m) => [m, 0]));
+      const out = new Set();
       answers.forEach((a, i) => {
-        const s = QUESTIONS[i].options[a].score;
-        for (const m in s) score[m] += s[m];
+        const o = QUESTIONS[i].options[a];
+        for (const m in o.score) score[m] += o.score[m];
+        (o.exclude || []).forEach((m) => out.add(m));
+        if (o.maxPrice) Object.keys(MODELS).forEach((m) => { if (MODELS[m].price > o.maxPrice) out.add(m); });
       });
       // ties go to the cheaper model
-      return Object.keys(score).sort((a, b) => score[b] - score[a] || MODELS[a].price - MODELS[b].price);
+      const order = Object.keys(score).sort((a, b) => score[b] - score[a] || MODELS[a].price - MODELS[b].price);
+      const fit = order.filter((m) => !out.has(m));
+      return fit.length ? fit : order.slice(0, 1);
     };
 
     const renderQuestion = (focus = false) => {
@@ -797,12 +811,23 @@
       body.appendChild(el('p', 'kind', m.kind));
       body.appendChild(el('p', null, m.why));
       const alt = el('p', 'quiz-alt');
-      alt.append('Ещё посмотрите ');
-      const altLink = el('a', null, `«${MODELS[second].name}»`);
-      altLink.href = `#model-${second}`;
-      altLink.dataset.show = second;
-      alt.append(altLink, `: ${MODELS[second].why.charAt(0).toLowerCase()}${MODELS[second].why.slice(1)}`);
+      if (second) {
+        alt.append('Ещё посмотрите ');
+        const altLink = el('a', null, `«${MODELS[second].name}»`);
+        altLink.href = `#model-${second}`;
+        altLink.dataset.show = second;
+        alt.append(altLink, ` — ${MODELS[second].why.charAt(0).toLowerCase()}${MODELS[second].why.slice(1)}`);
+      } else {
+        alt.textContent = 'С такими условиями подходит только эта модель.';
+      }
       body.appendChild(alt);
+      if (QUESTIONS[0].options[answers[0]].needsHooks && !MODELS[best].stand) {
+        const hooks = el('p', 'quiz-alt');
+        const link = el('a', null, 'крюки в стену');
+        link.href = '#extras';
+        hooks.append('Деревьев нет — понадобятся ', link, `: между ними нужно ${fmt(MODELS[best].hang[0])}–${fmt(MODELS[best].hang[1])}\u00a0м.`);
+        body.appendChild(hooks);
+      }
 
       const actions = el('div', 'quiz-actions');
       const more = el('a', 'btn', 'Подробнее о модели');
@@ -905,7 +930,7 @@
     const hLine = make('path', { class: 'dims-line' }, dims);
     const hText = make('text', { class: 'dims-text', 'text-anchor': 'middle' }, dims);
     const vLine = make('path', { class: 'dims-line' }, dims);
-    const vText = make('text', { class: 'dims-text', 'text-anchor': 'end' }, dims);
+    const vText = make('text', { class: 'dims-text', 'text-anchor': 'start' }, dims);
     const dotL = make('circle', { class: 'dims-dot', r: 4 }, dims);
     const dotR = make('circle', { class: 'dims-dot', r: 4 }, dims);
 
@@ -919,12 +944,13 @@
 
       if (m.stand) {
         distEl.disabled = true;
+        distOut.textContent = '—';
         hangHammock.restyle(hangStyle(), () => STYLES.hanoi.layout(640, 360));
         dims.style.display = 'none';
         heightEl.textContent = 'не нужно';
         ropeEl.textContent = 'не нужна';
         verdictEl.className = 'hang-verdict is-ok';
-        verdictEl.textContent = '«Ханою» деревья и крюки не нужны: поставьте раму на ровный пол. Нужно место 240 × 90 см.';
+        verdictEl.textContent = '«Ханою» деревья и крюки не нужны: поставьте раму на ровный пол. Рама занимает 240\u00a0×\u00a090\u00a0см.';
         return;
       }
       distEl.disabled = false;
@@ -941,7 +967,7 @@
       hText.setAttribute('x', CX); hText.setAttribute('y', G + 18);
       hText.textContent = `${fmt(state.D)} м`;
       vLine.setAttribute('d', `M${r1(pxL - 14)} ${G}V${r1(attachY)}M${r1(pxL - 20)} ${r1(attachY)}h12M${r1(pxL - 20)} ${G}h12`);
-      vText.setAttribute('x', r1(pxL - 22)); vText.setAttribute('y', r1((G + attachY) / 2 + 5));
+      vText.setAttribute('x', r1(pxL + 14)); vText.setAttribute('y', r1((G + attachY) / 2 + 5));
       vText.textContent = cm(r.height);
       [dotL, dotR].forEach((d, i) => { d.setAttribute('cx', r1(i ? pxR : pxL)); d.setAttribute('cy', r1(attachY)); });
 
@@ -949,17 +975,17 @@
       let text, kind = 'ok';
       if (state.D < lo) {
         kind = 'warn';
-        text = `Опоры ближе, чем нужно «${m.name}»: гамак сожмётся в тесный кокон, лежать будет неудобно. Лучше от ${fmt(lo)} м. Нет места — посмотрите «Ханой» на стойке.`;
-      } else if (r.rope > 1.7) {
+        text = `Опоры ближе, чем нужно гамаку «${m.name}»: гамак сожмётся в тесный кокон, лежать будет неудобно. Лучше от ${fmt(lo)} м. Нет места — посмотрите «Ханой» на стойке.`;
+      } else if (r.rope > 1.5) {
         kind = 'warn';
         text = `Верёвок из комплекта по 2 м не хватит с запасом на узел. Возьмите стропы по 3 м из аксессуаров или повесьте гамак ближе — до ${fmt(hi)} м.`;
       } else if (r.height > 2) {
         kind = 'warn';
         text = 'Крепление выше 2 метров: понадобится стремянка. Если можно, сократите расстояние.';
       } else if (state.D > hi) {
-        text = `Можно, но для «${m.name}» удобнее ${fmt(lo)}–${fmt(hi)} м: верёвки короче, гамак меньше раскачивается.`;
+        text = `Можно, но для гамака «${m.name}» удобнее ${fmt(lo)}–${fmt(hi)} м: верёвки короче, гамак меньше раскачивается.`;
       } else {
-        text = `Хорошее расстояние для «${m.name}». Верёвок из комплекта хватит.`;
+        text = `Хорошее расстояние для гамака «${m.name}». Верёвок из комплекта хватит.`;
       }
       verdictEl.className = `hang-verdict is-${kind}`;
       verdictEl.textContent = text;
@@ -1065,7 +1091,6 @@
     document.querySelectorAll('[data-extra-toggle]').forEach((b) => {
       const pressed = on.has(b.dataset.extraToggle);
       b.setAttribute('aria-pressed', String(pressed));
-      b.textContent = pressed ? 'В заказе' : 'Добавить к заказу';
     });
   };
 
@@ -1115,6 +1140,7 @@
     };
     form.addEventListener('change', (e) => {
       if (e.target === modelSelect) fillColors();
+      if (e.target === colorSelect) setColor(modelSelect.value, colorSelect.value);
       if (e.target.name === 'extras') syncExtraButtons();
       renderSummary();
     });
@@ -1215,6 +1241,7 @@
         if (a) a.setAttribute('aria-current', 'true');
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    links.forEach((_, id) => { const sec = document.getElementById(id); if (sec) spy.observe(sec); });
+    // watch every section, so ones without a nav link clear the highlight
+    document.querySelectorAll('main > section').forEach((sec) => spy.observe(sec));
   }
 })();

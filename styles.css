@@ -84,10 +84,10 @@ legend { padding: 0; }
 .btn-line:hover { background: var(--indigo); color: var(--paper); }
 .btn-line[aria-pressed="true"] { background: var(--jade-ink); color: var(--paper); box-shadow: none; }
 .btn-line[aria-pressed="true"]:hover { background: var(--indigo); }
-.link-arrow { font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--lotus); padding-bottom: 2px; }
+.link-arrow { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--lotus); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .link-arrow:hover { color: var(--lotus-ink); }
 .link-back {
-  justify-self: start; padding: 8px 0; border: 0; background: none; cursor: pointer;
+  justify-self: start; min-height: 44px; padding: 8px 0; border: 0; background: none; cursor: pointer;
   font: 500 1rem/1.5 var(--text); color: var(--indigo-soft); text-decoration: underline; text-underline-offset: 3px;
 }
 .link-back:hover { color: var(--indigo); }
@@ -194,7 +194,8 @@ legend { padding: 0; }
   gap: clamp(20px, 4vw, 56px);
   align-items: start;
 }
-.catalog-list { display: grid; gap: 4px; position: sticky; top: 96px; }
+.catalog-side { position: sticky; top: 96px; display: grid; gap: 12px; min-width: 0; }
+.catalog-list { display: grid; gap: 4px; }
 .tab {
   display: grid; grid-template-columns: 12px 1fr auto; align-items: center; gap: 12px;
   width: 100%; padding: 16px;
@@ -208,7 +209,7 @@ legend { padding: 0; }
 .tab-text { display: grid; gap: 4px; }
 .tab-name { font: 600 1.125rem/1.1 var(--display); }
 .tab-kind { font-size: .875rem; line-height: 1.3; color: var(--indigo-soft); }
-.catalog-compare { margin: 12px 16px 0; font-size: 1rem; font-weight: 500; text-underline-offset: 3px; }
+.catalog-compare { display: inline-flex; align-items: center; min-height: 44px; margin: 0 16px; font-size: 1rem; font-weight: 500; text-underline-offset: 3px; justify-self: start; }
 .catalog-compare:hover { color: var(--lotus-ink); }
 .tab-price { font-size: 1rem; color: var(--indigo-soft); font-variant-numeric: tabular-nums; }
 
@@ -242,8 +243,8 @@ legend { padding: 0; }
 
 @media (max-width: 860px) {
   .catalog { grid-template-columns: 1fr; }
+  .catalog-side { position: static; display: block; }
   .catalog-list {
-    position: static;
     display: flex; overflow-x: auto; gap: 8px;
     /* room above and below for the focus ring, which overflow would clip */
     margin: -8px calc(var(--gutter) * -1) -4px; padding: 8px var(--gutter);
@@ -372,15 +373,15 @@ legend { padding: 0; }
 .table-scroll:focus-visible { outline-offset: -3px; }
 .compare-table { width: 100%; min-width: 820px; border-collapse: collapse; font-size: 1rem; }
 .compare-table th, .compare-table td { padding: 16px 12px; text-align: left; border-bottom: 1px solid var(--celadon-deep); white-space: nowrap; }
-.compare-table thead th { font-weight: 500; color: var(--indigo-soft); border-bottom-color: var(--indigo); padding-top: 0; }
+.compare-table thead th { font-weight: 500; color: var(--indigo-soft); border-bottom-color: var(--indigo); padding-top: 0; padding-bottom: 4px; }
 .compare-table .num { text-align: right; font-variant-numeric: tabular-nums; }
 .compare-table tbody th { font: 600 1.0625rem/1.2 var(--display); }
-.compare-table tbody th a { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+.compare-table tbody th a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin: -12px 0; text-decoration: none; }
 .compare-table tbody th a:hover { color: var(--lotus-ink); }
 .compare-table tbody tr:hover { background: var(--celadon); }
 .compare-table th button {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 4px 0; border: 0; background: none; cursor: pointer;
+  min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer;
   font: inherit; color: inherit;
 }
 .compare-table th button::after {
@@ -433,7 +434,11 @@ legend { padding: 0; }
 .extra h3 { font-size: 1.125rem; }
 .extra p { font-size: 1rem; color: var(--indigo-soft); }
 .extra .extra-price { font: 600 1.25rem/1 var(--display); color: var(--indigo); font-variant-numeric: tabular-nums; }
-.extra .btn { min-height: 44px; font-size: .9375rem; }
+.extra .btn { min-height: 44px; font-size: .9375rem; white-space: nowrap; }
+.btn-toggle[aria-pressed="true"]::before {
+  content: ""; width: 10px; height: 5px; margin: -3px 10px 0 0;
+  border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg);
+}
 
 /* ---------- Route ---------- */
 .route { padding: clamp(72px, 10vw, 140px) 0; background: var(--paper); }
@@ -537,14 +542,14 @@ legend { padding: 0; }
 .field { display: grid; gap: 8px; }
 .field span { font-weight: 600; font-size: 1rem; }
 .field-wide { grid-column: 1 / -1; }
-.field input, .field select, .field textarea {
+.field input:not([type="radio"]):not([type="checkbox"]):not([type="range"]), .field select, .field textarea {
   width: 100%; min-height: 52px; padding: 12px 16px;
   border: 2px solid transparent; border-radius: var(--radius-s);
   background: var(--paper); color: var(--indigo);
   font: inherit; font-size: 1rem;
 }
 .field textarea { resize: vertical; min-height: 96px; }
-.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--indigo); }
+.field input:not([type="radio"]):not([type="checkbox"]):not([type="range"]):focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--indigo); }
 .field input[aria-invalid="true"] { border-color: var(--lotus-ink); }
 .stepper { display: grid; grid-template-columns: 52px 1fr 52px; gap: 4px; }
 .stepper button {
@@ -576,8 +581,8 @@ legend { padding: 0; }
 /* ---------- Footer ---------- */
 .site-footer { padding: 48px 0 56px; background: var(--celadon); }
 .footer-wrap { display: grid; gap: 24px; font-size: 1rem; color: var(--indigo-soft); }
-.footer-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
-.footer-nav a { color: var(--indigo); text-decoration: none; font-weight: 500; }
+.footer-nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.footer-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--indigo); text-decoration: none; font-weight: 500; }
 .footer-nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .footer-legal { display: grid; gap: 4px; }
 .footer-brand { font: 600 1.25rem/1.2 var(--display); color: var(--indigo); margin-bottom: 4px; }
