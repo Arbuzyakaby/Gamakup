@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gamakup — гамаки из Вьетнама с доставкой по Беларуси</title>
-  <meta name="description" content="Вьетнамские гамаки ручного плетения: шесть моделей, склад в Минске, доставка по всей Беларуси за 1–3 дня.">
+  <meta name="description" content="Вьетнамские гамаки ручного плетения: шесть моделей, подбор за четыре вопроса, расчёт высоты крепления, склад в Минске, доставка по всей Беларуси за 1–3 дня.">
   <meta name="theme-color" content="#E3ECE5">
   <meta property="og:title" content="Gamakup — гамаки из Вьетнама">
   <meta property="og:description" content="Шесть моделей вьетнамских гамаков с доставкой по Беларуси.">
@@ -25,13 +25,18 @@
       </svg>
       <span>Gamakup</span>
     </a>
-    <nav class="nav" aria-label="Разделы">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Меню">
+      <span aria-hidden="true"></span>
+    </button>
+    <nav class="nav" id="site-nav" aria-label="Разделы">
       <a href="#models">Модели</a>
-      <a href="#route">Как привозим</a>
-      <a href="#delivery">Доставка и оплата</a>
+      <a href="#pick">Подбор</a>
+      <a href="#compare">Сравнение</a>
+      <a href="#hang">Как повесить</a>
+      <a href="#delivery">Доставка</a>
       <a href="#faq">Вопросы</a>
     </nav>
-    <a class="btn btn-small" href="#order">Заказать</a>
+    <a class="btn btn-small header-order" href="#order">Заказать</a>
   </header>
 
   <main id="top">
@@ -42,75 +47,142 @@
         <p class="hero-lead">Шесть моделей: от хлопковой сетки до гамака на складной стойке. Держим их на складе в Минске и привозим по всей Беларуси за 1–3 дня.</p>
         <div class="hero-actions">
           <a class="btn" href="#models">Выбрать гамак</a>
-          <p class="hero-price">от 129 BYN</p>
+          <a class="link-arrow" href="#pick">Подобрать по четырём вопросам</a>
         </div>
+        <ul class="hero-facts">
+          <li><strong>от 129&nbsp;BYN</strong> за гамак</li>
+          <li><strong>14 дней</strong> на возврат</li>
+          <li><strong>до 200&nbsp;кг</strong> нагрузки</li>
+        </ul>
       </div>
     </section>
 
+    <!-- ===================== Models ===================== -->
     <section class="models" id="models" aria-labelledby="models-title">
       <div class="wrap">
         <div class="section-head">
           <h2 id="models-title">Шесть моделей</h2>
-          <p>Сетка, ткань, планки или стойка. Выберите, где будете отдыхать, и мы подскажем размер.</p>
+          <p>Сетка, ткань, планки или стойка. У каждой модели — цвета, размеры, что в коробке и как за ней ухаживать. Покачайте гамак курсором или пальцем.</p>
         </div>
 
         <div class="catalog">
+          <div class="catalog-side">
           <div class="catalog-list" role="tablist" aria-label="Модели гамаков" aria-orientation="vertical">
             <button class="tab" role="tab" id="tab-mekong" aria-controls="panel-mekong" aria-selected="true" data-model="mekong">
               <span class="tab-swatch" style="--sw:#B8935A"></span>
-              <span class="tab-name">Меконг</span>
-              <span class="tab-price">129 BYN</span>
+              <span class="tab-text"><span class="tab-name">Меконг</span><span class="tab-kind">Хлопковая сетка</span></span>
+              <span class="tab-price">129&nbsp;BYN</span>
             </button>
             <button class="tab" role="tab" id="tab-hoian" aria-controls="panel-hoian" aria-selected="false" tabindex="-1" data-model="hoian">
               <span class="tab-swatch" style="--sw:#E8B23A"></span>
-              <span class="tab-name">Хойан</span>
-              <span class="tab-price">189 BYN</span>
+              <span class="tab-text"><span class="tab-name">Хойан</span><span class="tab-kind">Холст в полоску</span></span>
+              <span class="tab-price">189&nbsp;BYN</span>
             </button>
             <button class="tab" role="tab" id="tab-halong" aria-controls="panel-halong" aria-selected="false" tabindex="-1" data-model="halong">
               <span class="tab-swatch" style="--sw:#2F7A68"></span>
-              <span class="tab-name">Халонг</span>
-              <span class="tab-price">159 BYN</span>
+              <span class="tab-text"><span class="tab-name">Халонг</span><span class="tab-kind">Нейлоновая сетка</span></span>
+              <span class="tab-price">159&nbsp;BYN</span>
             </button>
             <button class="tab" role="tab" id="tab-sapa" aria-controls="panel-sapa" aria-selected="false" tabindex="-1" data-model="sapa">
               <span class="tab-swatch" style="--sw:#1E2A5E"></span>
-              <span class="tab-name">Сапа</span>
-              <span class="tab-price">239 BYN</span>
+              <span class="tab-text"><span class="tab-name">Сапа</span><span class="tab-kind">Индиго с планками</span></span>
+              <span class="tab-price">239&nbsp;BYN</span>
             </button>
             <button class="tab" role="tab" id="tab-hanoi" aria-controls="panel-hanoi" aria-selected="false" tabindex="-1" data-model="hanoi">
               <span class="tab-swatch" style="--sw:#C8456A"></span>
-              <span class="tab-name">Ханой</span>
-              <span class="tab-price">349 BYN</span>
+              <span class="tab-text"><span class="tab-name">Ханой</span><span class="tab-kind">На складной стойке</span></span>
+              <span class="tab-price">349&nbsp;BYN</span>
             </button>
             <button class="tab" role="tab" id="tab-naroch" aria-controls="panel-naroch" aria-selected="false" tabindex="-1" data-model="naroch">
               <span class="tab-swatch" style="--sw:#B3262E"></span>
-              <span class="tab-name">Нарочь</span>
-              <span class="tab-price">279 BYN</span>
+              <span class="tab-text"><span class="tab-name">Нарочь</span><span class="tab-kind">Лён с орнаментом</span></span>
+              <span class="tab-price">279&nbsp;BYN</span>
             </button>
+          </div>
+          <a class="catalog-compare" href="#compare">Сравнить все модели</a>
           </div>
 
           <div class="catalog-panels">
+            <!-- Mekong -->
             <article class="panel" role="tabpanel" id="panel-mekong" aria-labelledby="tab-mekong">
-              <svg class="model-art" data-model="mekong" viewBox="0 0 640 360" role="img" aria-label="Гамак-сетка Меконг из некрашеного хлопкового шнура"></svg>
+              <svg class="model-art" data-model="mekong" viewBox="0 0 640 360" role="img" aria-label="Гамак-сетка Меконг из хлопкового шнура"></svg>
               <div class="panel-body">
                 <div class="panel-main">
                   <h3>Меконг</h3>
                   <p class="kind">Сетка из хлопкового шнура</p>
-                  <p>Классический вьетнамский гамак из некрашеного хлопка. Сетка повторяет форму тела и пропускает воздух, поэтому в нём не жарко даже в июле.</p>
+                  <p>Классический вьетнамский гамак из хлопка. Сетка повторяет форму тела и пропускает воздух, поэтому в нём не жарко даже в июле.</p>
+                  <div class="colors" data-colors="mekong"></div>
                   <div class="buy">
-                    <p class="price">129 BYN</p>
+                    <p class="price">129&nbsp;BYN</p>
                     <a class="btn" href="#order" data-order="mekong">Заказать «Меконг»</a>
                   </div>
                 </div>
                 <dl class="specs">
-                  <div><dt>Длина с кольцами</dt><dd>280 см</dd></div>
-                  <div><dt>Ширина ложа</dt><dd>150 см</dd></div>
-                  <div><dt>Нагрузка</dt><dd>до 150 кг</dd></div>
-                  <div><dt>Материал</dt><dd>хлопковый шнур 4 мм</dd></div>
-                  <div><dt>Вес</dt><dd>1,2 кг</dd></div>
+                  <div><dt>Длина с кольцами</dt><dd>280&nbsp;см</dd></div>
+                  <div><dt>Ширина ложа</dt><dd>150&nbsp;см</dd></div>
+                  <div><dt>Нагрузка</dt><dd>до 150&nbsp;кг</dd></div>
+                  <div><dt>Материал</dt><dd>хлопковый шнур 4&nbsp;мм</dd></div>
+                  <div><dt>Ячейка сетки</dt><dd>4&nbsp;см</dd></div>
+                  <div><dt>Вес</dt><dd>1,2&nbsp;кг</dd></div>
+                  <div><dt>Между опорами</dt><dd>3–3,5&nbsp;м</dd></div>
+                  <div><dt>В упаковке</dt><dd>30&nbsp;×&nbsp;20&nbsp;×&nbsp;12&nbsp;см</dd></div>
+                  <div><dt>Гарантия</dt><dd>12&nbsp;месяцев</dd></div>
                 </dl>
+              </div>
+              <div class="panel-more">
+                <div class="more-col">
+                  <section class="more-block">
+                    <h4>Кому подойдёт</h4>
+                    <ul class="chips"><li>Жаркое лето</li><li>Сад и дача</li><li>Дневной сон</li><li>Первый гамак</li></ul>
+                  </section>
+                  <section class="more-block">
+                    <h4>Плюсы</h4>
+                    <ul class="list list-plus">
+                      <li>Сетка пропускает воздух: в жару спина не потеет.</li>
+                      <li>Хлопок мягкий и не скользит, его приятно трогать.</li>
+                      <li>Весит 1,2&nbsp;кг и сворачивается в комок размером с дыню — легко взять с собой.</li>
+                    </ul>
+                  </section>
+                  <section class="more-block">
+                    <h4>Учтите</h4>
+                    <ul class="list list-note">
+                      <li>Хлопок не любит долгой сырости: после дождя снимите и просушите.</li>
+                      <li>На голой коже остаётся след сетки. Если ложитесь надолго, подстелите плед.</li>
+                    </ul>
+                  </section>
+                </div>
+                <div class="more-col">
+                  <section class="more-block">
+                    <h4>Оценки</h4>
+                    <dl class="meters">
+                      <div><dt>Мягкость</dt><dd><span class="meter" style="--v:4"></span><span class="sr">4 из 5</span></dd></div>
+                      <div><dt>Прохлада в жару</dt><dd><span class="meter" style="--v:5"></span><span class="sr">5 из 5</span></dd></div>
+                      <div><dt>Дождь и солнце</dt><dd><span class="meter" style="--v:2"></span><span class="sr">2 из 5</span></dd></div>
+                      <div><dt>Компактность</dt><dd><span class="meter" style="--v:4"></span><span class="sr">4 из 5</span></dd></div>
+                      <div><dt>Для двоих</dt><dd><span class="meter" style="--v:2"></span><span class="sr">2 из 5</span></dd></div>
+                    </dl>
+                  </section>
+                  <section class="more-block">
+                    <h4>В комплекте</h4>
+                    <ul class="list">
+                      <li>Гамак с деревянными кольцами</li>
+                      <li>Две верёвки по 2&nbsp;м</li>
+                      <li>Хлопковый мешок для хранения</li>
+                    </ul>
+                  </section>
+                  <section class="more-block">
+                    <h4>Уход</h4>
+                    <p>Стирайте руками при 30&nbsp;°C, кольца держите снаружи, чтобы шнур не запутался. Сушите расправленным в тени.</p>
+                  </section>
+                </div>
+                <aside class="origin">
+                  <h4>Откуда название</h4>
+                  <p>Меконг — река, которая кормит юг Вьетнама. В её дельте гамак висит почти у каждого дома: в нём спят днём, качают детей и пережидают жару.</p>
+                </aside>
               </div>
             </article>
 
+            <!-- Hoi An -->
             <article class="panel" role="tabpanel" id="panel-hoian" aria-labelledby="tab-hoian" hidden>
               <svg class="model-art" data-model="hoian" viewBox="0 0 640 360" role="img" aria-label="Тканевый гамак Хойан в разноцветную полоску"></svg>
               <div class="panel-body">
@@ -118,65 +190,237 @@
                   <h3>Хойан</h3>
                   <p class="kind">Хлопковый холст в полоску</p>
                   <p>Плотная ткань в полоску цвета фонарей старого Хойана. Мягкий, не оставляет на коже отпечатков сетки. Подходит для дачи и веранды.</p>
+                  <div class="colors" data-colors="hoian"></div>
                   <div class="buy">
-                    <p class="price">189 BYN</p>
+                    <p class="price">189&nbsp;BYN</p>
                     <a class="btn" href="#order" data-order="hoian">Заказать «Хойан»</a>
                   </div>
                 </div>
                 <dl class="specs">
-                  <div><dt>Длина с кольцами</dt><dd>300 см</dd></div>
-                  <div><dt>Ширина ложа</dt><dd>160 см</dd></div>
-                  <div><dt>Нагрузка</dt><dd>до 180 кг</dd></div>
+                  <div><dt>Длина с кольцами</dt><dd>300&nbsp;см</dd></div>
+                  <div><dt>Ширина ложа</dt><dd>160&nbsp;см</dd></div>
+                  <div><dt>Нагрузка</dt><dd>до 180&nbsp;кг</dd></div>
                   <div><dt>Материал</dt><dd>хлопковый холст</dd></div>
-                  <div><dt>Вес</dt><dd>1,9 кг</dd></div>
+                  <div><dt>Плотность ткани</dt><dd>280&nbsp;г/м²</dd></div>
+                  <div><dt>Вес</dt><dd>1,9&nbsp;кг</dd></div>
+                  <div><dt>Между опорами</dt><dd>3,2–3,8&nbsp;м</dd></div>
+                  <div><dt>В упаковке</dt><dd>40&nbsp;×&nbsp;30&nbsp;×&nbsp;12&nbsp;см</dd></div>
+                  <div><dt>Гарантия</dt><dd>12&nbsp;месяцев</dd></div>
                 </dl>
+              </div>
+              <div class="panel-more">
+                <div class="more-col">
+                  <section class="more-block">
+                    <h4>Кому подойдёт</h4>
+                    <ul class="chips"><li>Для двоих</li><li>Веранда и беседка</li><li>Чтение</li><li>Семья с детьми</li></ul>
+                  </section>
+                  <section class="more-block">
+                    <h4>Плюсы</h4>
+                    <ul class="list list-plus">
+                      <li>Ширина 160&nbsp;см: места хватает вдвоём или с ребёнком.</li>
+                      <li>Холст не оставляет следов на коже и не цепляет волосы.</li>
+                      <li>Нить красят до ткачества, поэтому полоса не выцветает за сезон.</li>
+                    </ul>
+                  </section>
+                  <section class="more-block">
+                    <h4>Учтите</h4>
+                    <ul class="list list-note">
+                      <li>В жару теплее сетки: ткань не продувается.</li>
+                      <li>После стирки сохнет 4–6 часов.</li>
+                    </ul>
+                  </section>
+                </div>
+                <div class="more-col">
+                  <section class="more-block">
+                    <h4>Оценки</h4>
+                    <dl class="meters">
+                      <div><dt>Мягкость</dt><dd><span class="meter" style="--v:5"></span><span class="sr">5 из 5</span></dd></div>
+                      <div><dt>Прохлада в жару</dt><dd><span class="meter" style="--v:2"></span><span class="sr">2 из 5</span></dd></div>
+                      <div><dt>Дождь и солнце</dt><dd><span class="meter" style="--v:2"></span><span class="sr">2 из 5</span></dd></div>
+                      <div><dt>Компактность</dt><dd><span class="meter" style="--v:3"></span><span class="sr">3 из 5</span></dd></div>
+                      <div><dt>Для двоих</dt><dd><span class="meter" style="--v:5"></span><span class="sr">5 из 5</span></dd></div>
+                    </dl>
+                  </section>
+                  <section class="more-block">
+                    <h4>В комплекте</h4>
+                    <ul class="list">
+                      <li>Гамак с кольцами и бахромой</li>
+                      <li>Две верёвки по 2&nbsp;м</li>
+                      <li>Чехол на завязках</li>
+                    </ul>
+                  </section>
+                  <section class="more-block">
+                    <h4>Уход</h4>
+                    <p>Можно стирать в машине на деликатном режиме при 30&nbsp;°C без отжима. Не сушите на прямом солнце, чтобы полоса оставалась яркой.</p>
+                  </section>
+                </div>
+                <aside class="origin">
+                  <h4>Откуда название</h4>
+                  <p>Хойан — старый торговый город в центре Вьетнама, где по вечерам зажигают сотни шёлковых фонарей. Полосы на ткани повторяют их цвета: лотос, куркума, нефрит и индиго.</p>
+                </aside>
               </div>
             </article>
 
+            <!-- Ha Long -->
             <article class="panel" role="tabpanel" id="panel-halong" aria-labelledby="tab-halong" hidden>
-              <svg class="model-art" data-model="halong" viewBox="0 0 640 360" role="img" aria-label="Нейлоновый гамак-сетка Халонг нефритового цвета"></svg>
+              <svg class="model-art" data-model="halong" viewBox="0 0 640 360" role="img" aria-label="Нейлоновый гамак-сетка Халонг"></svg>
               <div class="panel-body">
                 <div class="panel-main">
                   <h3>Халонг</h3>
                   <p class="kind">Сетка из нейлона</p>
                   <p>Не боится дождя, высыхает примерно за час и не выгорает на солнце. Его можно оставить на улице на всё лето.</p>
+                  <div class="colors" data-colors="halong"></div>
                   <div class="buy">
-                    <p class="price">159 BYN</p>
+                    <p class="price">159&nbsp;BYN</p>
                     <a class="btn" href="#order" data-order="halong">Заказать «Халонг»</a>
                   </div>
                 </div>
                 <dl class="specs">
-                  <div><dt>Длина с кольцами</dt><dd>270 см</dd></div>
-                  <div><dt>Ширина ложа</dt><dd>140 см</dd></div>
-                  <div><dt>Нагрузка</dt><dd>до 160 кг</dd></div>
-                  <div><dt>Материал</dt><dd>нейлоновый шнур 3 мм</dd></div>
-                  <div><dt>Вес</dt><dd>0,9 кг</dd></div>
+                  <div><dt>Длина с кольцами</dt><dd>270&nbsp;см</dd></div>
+                  <div><dt>Ширина ложа</dt><dd>140&nbsp;см</dd></div>
+                  <div><dt>Нагрузка</dt><dd>до 160&nbsp;кг</dd></div>
+                  <div><dt>Материал</dt><dd>нейлоновый шнур 3&nbsp;мм</dd></div>
+                  <div><dt>Ячейка сетки</dt><dd>2,5&nbsp;см</dd></div>
+                  <div><dt>Вес</dt><dd>0,9&nbsp;кг</dd></div>
+                  <div><dt>Между опорами</dt><dd>2,8–3,4&nbsp;м</dd></div>
+                  <div><dt>В упаковке</dt><dd>20&nbsp;×&nbsp;15&nbsp;×&nbsp;8&nbsp;см</dd></div>
+                  <div><dt>Гарантия</dt><dd>24&nbsp;месяца</dd></div>
                 </dl>
+              </div>
+              <div class="panel-more">
+                <div class="more-col">
+                  <section class="more-block">
+                    <h4>Кому подойдёт</h4>
+                    <ul class="chips"><li>Оставить на улице</li><li>Походы</li><li>У воды и у бани</li><li>Дождливое лето</li></ul>
+                  </section>
+                  <section class="more-block">
+                    <h4>Плюсы</h4>
+                    <ul class="list list-plus">
+                      <li>После дождя высыхает примерно за час.</li>
+                      <li>Нейлон не гниёт, не плесневеет и не выгорает.</li>
+                      <li>Самый лёгкий: 0,9&nbsp;кг, помещается в карман рюкзака.</li>
+                    </ul>
+                  </section>
+                  <section class="more-block">
+                    <h4>Учтите</h4>
+                    <ul class="list list-note">
+                      <li>Ложе узкое, 140&nbsp;см: гамак рассчитан на одного.</li>
+                      <li>Тонкий шнур ощутимее под спиной. Для долгого сна возьмите плед или коврик.</li>
+                    </ul>
+                  </section>
+                </div>
+                <div class="more-col">
+                  <section class="more-block">
+                    <h4>Оценки</h4>
+                    <dl class="meters">
+                      <div><dt>Мягкость</dt><dd><span class="meter" style="--v:3"></span><span class="sr">3 из 5</span></dd></div>
+                      <div><dt>Прохлада в жару</dt><dd><span class="meter" style="--v:5"></span><span class="sr">5 из 5</span></dd></div>
+                      <div><dt>Дождь и солнце</dt><dd><span class="meter" style="--v:5"></span><span class="sr">5 из 5</span></dd></div>
+                      <div><dt>Компактность</dt><dd><span class="meter" style="--v:5"></span><span class="sr">5 из 5</span></dd></div>
+                      <div><dt>Для двоих</dt><dd><span class="meter" style="--v:2"></span><span class="sr">2 из 5</span></dd></div>
+                    </dl>
+                  </section>
+                  <section class="more-block">
+                    <h4>В комплекте</h4>
+                    <ul class="list">
+                      <li>Гамак с металлическими кольцами</li>
+                      <li>Две нейлоновые стропы по 2&nbsp;м</li>
+                      <li>Мешок на шнурке</li>
+                    </ul>
+                  </section>
+                  <section class="more-block">
+                    <h4>Уход</h4>
+                    <p>Если гамак испачкался, сполосните его из шланга. Можно стирать в машине при 30&nbsp;°C, положив в мешок для белья.</p>
+                  </section>
+                </div>
+                <aside class="origin">
+                  <h4>Откуда название</h4>
+                  <p>Залив Халонг на севере Вьетнама — тысячи известняковых островов в зелёной воде. Цвет гамака мы подобрали под эту воду, а шнур взяли тот же, из которого рыбаки плетут сети.</p>
+                </aside>
               </div>
             </article>
 
+            <!-- Sa Pa -->
             <article class="panel" role="tabpanel" id="panel-sapa" aria-labelledby="tab-sapa" hidden>
-              <svg class="model-art" data-model="sapa" viewBox="0 0 640 360" role="img" aria-label="Гамак Сапа из ткани цвета индиго с деревянными планками"></svg>
+              <svg class="model-art" data-model="sapa" viewBox="0 0 640 360" role="img" aria-label="Гамак Сапа из ткани с деревянными планками"></svg>
               <div class="panel-body">
                 <div class="panel-main">
                   <h3>Сапа</h3>
                   <p class="kind">Ткань индиго с деревянными планками</p>
                   <p>Ткань окрашена индиго по технике горных деревень Сапы. Планки из акации держат ложе раскрытым, поэтому в нём удобно лежать ровно и читать.</p>
+                  <div class="colors" data-colors="sapa"></div>
                   <div class="buy">
-                    <p class="price">239 BYN</p>
-                    <a class="btn" href="#order" data-order="sapa">Заказать «Сапа»</a>
+                    <p class="price">239&nbsp;BYN</p>
+                    <a class="btn" href="#order" data-order="sapa">Заказать «Сапу»</a>
                   </div>
                 </div>
                 <dl class="specs">
-                  <div><dt>Длина с кольцами</dt><dd>310 см</dd></div>
-                  <div><dt>Ширина ложа</dt><dd>140 см</dd></div>
-                  <div><dt>Нагрузка</dt><dd>до 200 кг</dd></div>
+                  <div><dt>Длина с кольцами</dt><dd>310&nbsp;см</dd></div>
+                  <div><dt>Ширина ложа</dt><dd>140&nbsp;см</dd></div>
+                  <div><dt>Нагрузка</dt><dd>до 200&nbsp;кг</dd></div>
                   <div><dt>Материал</dt><dd>хлопок, акация</dd></div>
-                  <div><dt>Вес</dt><dd>2,6 кг</dd></div>
+                  <div><dt>Планки</dt><dd>2&nbsp;×&nbsp;140&nbsp;см</dd></div>
+                  <div><dt>Вес</dt><dd>2,6&nbsp;кг</dd></div>
+                  <div><dt>Между опорами</dt><dd>3,5–4&nbsp;м</dd></div>
+                  <div><dt>В упаковке</dt><dd>145&nbsp;×&nbsp;15&nbsp;×&nbsp;10&nbsp;см</dd></div>
+                  <div><dt>Гарантия</dt><dd>12&nbsp;месяцев</dd></div>
                 </dl>
+              </div>
+              <div class="panel-more">
+                <div class="more-col">
+                  <section class="more-block">
+                    <h4>Кому подойдёт</h4>
+                    <ul class="chips"><li>Чтение</li><li>Для двоих</li><li>Терраса</li><li>Тем, кто любит лежать ровно</li></ul>
+                  </section>
+                  <section class="more-block">
+                    <h4>Плюсы</h4>
+                    <ul class="list list-plus">
+                      <li>Ложе раскрыто: лежите ровно, как на кровати, а не в коконе.</li>
+                      <li>Самый прочный в каталоге — до 200&nbsp;кг.</li>
+                      <li>Индиго красят вручную, поэтому оттенок каждого гамака немного свой.</li>
+                    </ul>
+                  </section>
+                  <section class="more-block">
+                    <h4>Учтите</h4>
+                    <ul class="list list-note">
+                      <li>Ложитесь по центру: если сесть на край, гамак с планками может перевернуться.</li>
+                      <li>В первые две-три стирки индиго немного линяет — стирайте гамак отдельно.</li>
+                      <li>Самый длинный: нужно 3,5–4&nbsp;м между опорами.</li>
+                    </ul>
+                  </section>
+                </div>
+                <div class="more-col">
+                  <section class="more-block">
+                    <h4>Оценки</h4>
+                    <dl class="meters">
+                      <div><dt>Мягкость</dt><dd><span class="meter" style="--v:4"></span><span class="sr">4 из 5</span></dd></div>
+                      <div><dt>Прохлада в жару</dt><dd><span class="meter" style="--v:3"></span><span class="sr">3 из 5</span></dd></div>
+                      <div><dt>Дождь и солнце</dt><dd><span class="meter" style="--v:3"></span><span class="sr">3 из 5</span></dd></div>
+                      <div><dt>Компактность</dt><dd><span class="meter" style="--v:2"></span><span class="sr">2 из 5</span></dd></div>
+                      <div><dt>Для двоих</dt><dd><span class="meter" style="--v:5"></span><span class="sr">5 из 5</span></dd></div>
+                    </dl>
+                  </section>
+                  <section class="more-block">
+                    <h4>В комплекте</h4>
+                    <ul class="list">
+                      <li>Гамак с планками из акации</li>
+                      <li>Две верёвки по 2&nbsp;м</li>
+                      <li>Льняной чехол</li>
+                    </ul>
+                  </section>
+                  <section class="more-block">
+                    <h4>Уход</h4>
+                    <p>Стирайте вручную в прохладной воде, планки протирайте влажной тканью. Раз в сезон смазывайте их льняным маслом.</p>
+                  </section>
+                </div>
+                <aside class="origin">
+                  <h4>Откуда название</h4>
+                  <p>В горных деревнях вокруг Сапы ткань красят индиго: листья бродят в чанах неделями, а ткань окунают десятки раз. Поэтому цвет получается глубоким и чуть неровным.</p>
+                </aside>
               </div>
             </article>
 
+            <!-- Hanoi -->
             <article class="panel" role="tabpanel" id="panel-hanoi" aria-labelledby="tab-hanoi" hidden>
               <svg class="model-art" data-model="hanoi" viewBox="0 0 640 360" role="img" aria-label="Гамак Ханой на складной стальной стойке"></svg>
               <div class="panel-body">
@@ -184,41 +428,154 @@
                   <h3>Ханой</h3>
                   <p class="kind">Сетка на складной стойке</p>
                   <p>Võng xếp — гамак на стальной раме, какой стоит почти в каждом ханойском дворе. Деревья не нужны: раскладывается за минуту на балконе, в комнате или на даче.</p>
+                  <div class="colors" data-colors="hanoi"></div>
                   <div class="buy">
-                    <p class="price">349 BYN</p>
+                    <p class="price">349&nbsp;BYN</p>
                     <a class="btn" href="#order" data-order="hanoi">Заказать «Ханой»</a>
                   </div>
                 </div>
                 <dl class="specs">
-                  <div><dt>Размер рамы</dt><dd>230 × 80 см</dd></div>
-                  <div><dt>В сложенном виде</dt><dd>120 × 20 см</dd></div>
-                  <div><dt>Нагрузка</dt><dd>до 130 кг</dd></div>
+                  <div><dt>Размер рамы</dt><dd>230&nbsp;×&nbsp;80&nbsp;см</dd></div>
+                  <div><dt>В сложенном виде</dt><dd>120&nbsp;×&nbsp;20&nbsp;см</dd></div>
+                  <div><dt>Нагрузка</dt><dd>до 130&nbsp;кг</dd></div>
                   <div><dt>Материал</dt><dd>сталь, нейлоновая сетка</dd></div>
-                  <div><dt>Вес</dt><dd>7,5 кг</dd></div>
+                  <div><dt>Высота посадки</dt><dd>45&nbsp;см</dd></div>
+                  <div><dt>Вес</dt><dd>7,5&nbsp;кг</dd></div>
+                  <div><dt>Занимает</dt><dd>240&nbsp;×&nbsp;90&nbsp;см</dd></div>
+                  <div><dt>Сборка</dt><dd>без инструментов</dd></div>
+                  <div><dt>Гарантия</dt><dd>24&nbsp;месяца на раму</dd></div>
                 </dl>
+              </div>
+              <div class="panel-more">
+                <div class="more-col">
+                  <section class="more-block">
+                    <h4>Кому подойдёт</h4>
+                    <ul class="chips"><li>Балкон</li><li>Квартира</li><li>Дача без деревьев</li><li>Старшему поколению</li></ul>
+                  </section>
+                  <section class="more-block">
+                    <h4>Плюсы</h4>
+                    <ul class="list list-plus">
+                      <li>Деревья и крюки не нужны: хватит 2,4 метра свободного места.</li>
+                      <li>Раскладывается и складывается за минуту.</li>
+                      <li>Посадка на удобной высоте: легко сесть и встать.</li>
+                    </ul>
+                  </section>
+                  <section class="more-block">
+                    <h4>Учтите</h4>
+                    <ul class="list list-note">
+                      <li>Весит 7,5&nbsp;кг, для походов не подходит.</li>
+                      <li>Нагрузка до 130&nbsp;кг, вдвоём в нём не лежат.</li>
+                      <li>На скользкий пол подложите коврик, чтобы рама не ездила.</li>
+                    </ul>
+                  </section>
+                </div>
+                <div class="more-col">
+                  <section class="more-block">
+                    <h4>Оценки</h4>
+                    <dl class="meters">
+                      <div><dt>Мягкость</dt><dd><span class="meter" style="--v:3"></span><span class="sr">3 из 5</span></dd></div>
+                      <div><dt>Прохлада в жару</dt><dd><span class="meter" style="--v:4"></span><span class="sr">4 из 5</span></dd></div>
+                      <div><dt>Дождь и солнце</dt><dd><span class="meter" style="--v:4"></span><span class="sr">4 из 5</span></dd></div>
+                      <div><dt>Компактность</dt><dd><span class="meter" style="--v:1"></span><span class="sr">1 из 5</span></dd></div>
+                      <div><dt>Для двоих</dt><dd><span class="meter" style="--v:1"></span><span class="sr">1 из 5</span></dd></div>
+                    </dl>
+                  </section>
+                  <section class="more-block">
+                    <h4>В комплекте</h4>
+                    <ul class="list">
+                      <li>Складная стальная рама</li>
+                      <li>Нейлоновая сетка с кольцами</li>
+                      <li>Сумка для переноски</li>
+                    </ul>
+                  </section>
+                  <section class="more-block">
+                    <h4>Уход</h4>
+                    <p>Сетка снимается и стирается отдельно. Раму протирайте сухой тканью, на зиму убирайте в помещение.</p>
+                  </section>
+                </div>
+                <aside class="origin">
+                  <h4>Откуда название</h4>
+                  <p>В тесных ханойских квартирах и двориках обычный гамак повесить негде. Поэтому там прижился võng xếp — гамак на раме, которую днём можно сложить и прислонить к стене.</p>
+                </aside>
               </div>
             </article>
 
+            <!-- Naroch -->
             <article class="panel" role="tabpanel" id="panel-naroch" aria-labelledby="tab-naroch" hidden>
-              <svg class="model-art" data-model="naroch" viewBox="0 0 640 360" role="img" aria-label="Гамак Нарочь из льняной ткани с красным белорусским орнаментом"></svg>
+              <svg class="model-art" data-model="naroch" viewBox="0 0 640 360" role="img" aria-label="Гамак Нарочь из льняной ткани с белорусским орнаментом"></svg>
               <div class="panel-body">
                 <div class="panel-main">
                   <h3>Нарочь</h3>
                   <p class="kind">Сделан во Вьетнаме специально для Беларуси</p>
-                  <p>На ткани красный ромбовый орнамент, как на рушнике. В комплекте москитная сетка: у озёр и в лесу без неё не полежишь. Ткань пропитана от сырости, поэтому гамак не отсыревает от утренней росы.</p>
+                  <p>На ткани ромбовый орнамент, как на рушнике. В комплекте москитная сетка: у озёр и в лесу без неё не полежишь. Ткань пропитана от сырости, поэтому гамак не отсыревает от утренней росы.</p>
+                  <div class="colors" data-colors="naroch"></div>
                   <div class="buy">
-                    <p class="price">279 BYN</p>
+                    <p class="price">279&nbsp;BYN</p>
                     <a class="btn" href="#order" data-order="naroch">Заказать «Нарочь»</a>
                   </div>
                 </div>
                 <dl class="specs">
-                  <div><dt>Длина с кольцами</dt><dd>300 см</dd></div>
-                  <div><dt>Ширина ложа</dt><dd>150 см</dd></div>
-                  <div><dt>Нагрузка</dt><dd>до 180 кг</dd></div>
+                  <div><dt>Длина с кольцами</dt><dd>300&nbsp;см</dd></div>
+                  <div><dt>Ширина ложа</dt><dd>150&nbsp;см</dd></div>
+                  <div><dt>Нагрузка</dt><dd>до 180&nbsp;кг</dd></div>
                   <div><dt>Материал</dt><dd>хлопок с льном, пропитка от влаги</dd></div>
-                  <div><dt>В комплекте</dt><dd>москитная сетка, чехол</dd></div>
-                  <div><dt>Вес</dt><dd>2,2 кг</dd></div>
+                  <div><dt>Вес</dt><dd>2,2&nbsp;кг</dd></div>
+                  <div><dt>Между опорами</dt><dd>3,2–3,8&nbsp;м</dd></div>
+                  <div><dt>В упаковке</dt><dd>40&nbsp;×&nbsp;30&nbsp;×&nbsp;15&nbsp;см</dd></div>
+                  <div><dt>Гарантия</dt><dd>12&nbsp;месяцев</dd></div>
                 </dl>
+              </div>
+              <div class="panel-more">
+                <div class="more-col">
+                  <section class="more-block">
+                    <h4>Кому подойдёт</h4>
+                    <ul class="chips"><li>Озёра и лес</li><li>Ночёвка на природе</li><li>Подарок</li><li>Сырое лето</li></ul>
+                  </section>
+                  <section class="more-block">
+                    <h4>Плюсы</h4>
+                    <ul class="list list-plus">
+                      <li>Москитная сетка на молнии в комплекте, висит на своём шнуре.</li>
+                      <li>Пропитка не даёт утренней росе впитаться в ткань.</li>
+                      <li>Орнамент как на бабушкином рушнике — хороший подарок.</li>
+                    </ul>
+                  </section>
+                  <section class="more-block">
+                    <h4>Учтите</h4>
+                    <ul class="list list-note">
+                      <li>Лён мнётся: после стирки гамак немного жатый, это нормально.</li>
+                      <li>Перед стиркой отстегните москитную сетку.</li>
+                    </ul>
+                  </section>
+                </div>
+                <div class="more-col">
+                  <section class="more-block">
+                    <h4>Оценки</h4>
+                    <dl class="meters">
+                      <div><dt>Мягкость</dt><dd><span class="meter" style="--v:4"></span><span class="sr">4 из 5</span></dd></div>
+                      <div><dt>Прохлада в жару</dt><dd><span class="meter" style="--v:3"></span><span class="sr">3 из 5</span></dd></div>
+                      <div><dt>Дождь и солнце</dt><dd><span class="meter" style="--v:4"></span><span class="sr">4 из 5</span></dd></div>
+                      <div><dt>Компактность</dt><dd><span class="meter" style="--v:3"></span><span class="sr">3 из 5</span></dd></div>
+                      <div><dt>Для двоих</dt><dd><span class="meter" style="--v:4"></span><span class="sr">4 из 5</span></dd></div>
+                    </dl>
+                  </section>
+                  <section class="more-block">
+                    <h4>В комплекте</h4>
+                    <ul class="list">
+                      <li>Гамак с кольцами</li>
+                      <li>Москитная сетка на молнии</li>
+                      <li>Две стропы по 2&nbsp;м</li>
+                      <li>Чехол</li>
+                    </ul>
+                  </section>
+                  <section class="more-block">
+                    <h4>Уход</h4>
+                    <p>Стирайте вручную при 30&nbsp;°C без отбеливателя. Раз в год обновляйте пропитку спреем для туристической ткани.</p>
+                  </section>
+                </div>
+                <aside class="origin">
+                  <h4>Откуда название</h4>
+                  <p>Нарочь — самое большое озеро Беларуси. Гамак придуман для его берегов: сосны, роса по утрам и комары по вечерам. Шьют его во Вьетнаме по нашему заказу.</p>
+                </aside>
               </div>
             </article>
           </div>
@@ -226,6 +583,161 @@
       </div>
     </section>
 
+    <!-- ===================== Quiz ===================== -->
+    <section class="pick" id="pick" aria-labelledby="pick-title">
+      <div class="wrap pick-wrap">
+        <div class="section-head">
+          <h2 id="pick-title">Подберём гамак по четырём вопросам</h2>
+          <p>Расскажите, где и как будете отдыхать. Мы сравним ответы с шестью моделями и покажем, какая подходит лучше.</p>
+        </div>
+        <div class="quiz" id="quiz">
+          <p class="quiz-fallback">Подбор работает с включённым JavaScript. Или напишите нам в заявке, где будете отдыхать, и мы подскажем модель.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Compare ===================== -->
+    <section class="compare" id="compare" aria-labelledby="compare-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="compare-title">Все модели рядом</h2>
+          <p>Нажмите на заголовок столбца, чтобы отсортировать. Нажмите на название, чтобы открыть модель.</p>
+        </div>
+        <div class="table-scroll" role="region" aria-labelledby="compare-title" tabindex="0">
+          <table class="compare-table" id="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Модель</th>
+                <th scope="col">Тип</th>
+                <th scope="col" class="num" aria-sort="none"><button type="button" data-sort="price">Цена</button></th>
+                <th scope="col" class="num" aria-sort="none"><button type="button" data-sort="length">Длина</button></th>
+                <th scope="col" class="num" aria-sort="none"><button type="button" data-sort="width">Ширина</button></th>
+                <th scope="col" class="num" aria-sort="none"><button type="button" data-sort="load">Нагрузка</button></th>
+                <th scope="col" class="num" aria-sort="none"><button type="button" data-sort="weight">Вес</button></th>
+                <th scope="col">Крепление</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-model="mekong" data-price="129" data-length="280" data-width="150" data-load="150" data-weight="1.2">
+                <th scope="row"><a href="#model-mekong" data-show="mekong"><span class="tab-swatch" style="--sw:#B8935A"></span>Меконг</a></th>
+                <td>Хлопковая сетка</td><td class="num">129&nbsp;BYN</td><td class="num">280&nbsp;см</td><td class="num">150&nbsp;см</td><td class="num">150&nbsp;кг</td><td class="num">1,2&nbsp;кг</td><td>Деревья, крюки</td>
+              </tr>
+              <tr data-model="hoian" data-price="189" data-length="300" data-width="160" data-load="180" data-weight="1.9">
+                <th scope="row"><a href="#model-hoian" data-show="hoian"><span class="tab-swatch" style="--sw:#E8B23A"></span>Хойан</a></th>
+                <td>Холст в полоску</td><td class="num">189&nbsp;BYN</td><td class="num">300&nbsp;см</td><td class="num">160&nbsp;см</td><td class="num">180&nbsp;кг</td><td class="num">1,9&nbsp;кг</td><td>Деревья, крюки</td>
+              </tr>
+              <tr data-model="halong" data-price="159" data-length="270" data-width="140" data-load="160" data-weight="0.9">
+                <th scope="row"><a href="#model-halong" data-show="halong"><span class="tab-swatch" style="--sw:#2F7A68"></span>Халонг</a></th>
+                <td>Нейлоновая сетка</td><td class="num">159&nbsp;BYN</td><td class="num">270&nbsp;см</td><td class="num">140&nbsp;см</td><td class="num">160&nbsp;кг</td><td class="num">0,9&nbsp;кг</td><td>Деревья, крюки</td>
+              </tr>
+              <tr data-model="sapa" data-price="239" data-length="310" data-width="140" data-load="200" data-weight="2.6">
+                <th scope="row"><a href="#model-sapa" data-show="sapa"><span class="tab-swatch" style="--sw:#1E2A5E"></span>Сапа</a></th>
+                <td>Индиго с планками</td><td class="num">239&nbsp;BYN</td><td class="num">310&nbsp;см</td><td class="num">140&nbsp;см</td><td class="num">200&nbsp;кг</td><td class="num">2,6&nbsp;кг</td><td>Деревья, крюки</td>
+              </tr>
+              <tr data-model="hanoi" data-price="349" data-length="230" data-width="80" data-load="130" data-weight="7.5">
+                <th scope="row"><a href="#model-hanoi" data-show="hanoi"><span class="tab-swatch" style="--sw:#C8456A"></span>Ханой</a></th>
+                <td>Сетка на стойке</td><td class="num">349&nbsp;BYN</td><td class="num">230&nbsp;см</td><td class="num">80&nbsp;см</td><td class="num">130&nbsp;кг</td><td class="num">7,5&nbsp;кг</td><td>Своя стойка</td>
+              </tr>
+              <tr data-model="naroch" data-price="279" data-length="300" data-width="150" data-load="180" data-weight="2.2">
+                <th scope="row"><a href="#model-naroch" data-show="naroch"><span class="tab-swatch" style="--sw:#B3262E"></span>Нарочь</a></th>
+                <td>Лён с орнаментом</td><td class="num">279&nbsp;BYN</td><td class="num">300&nbsp;см</td><td class="num">150&nbsp;см</td><td class="num">180&nbsp;кг</td><td class="num">2,2&nbsp;кг</td><td>Деревья, крюки</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Hang calculator ===================== -->
+    <section class="hang" id="hang" aria-labelledby="hang-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="hang-title">Как высоко вешать</h2>
+          <p>Укажите модель и расстояние между деревьями или крюками. Посчитаем, на какой высоте крепить и сколько верёвки уйдёт с каждой стороны, если стропы идут под углом 30°.</p>
+        </div>
+        <div class="hang-grid">
+          <form class="hang-form" id="hang-form" aria-describedby="hang-verdict">
+            <label class="field">
+              <span>Модель</span>
+              <select name="model" id="hang-model">
+                <option value="mekong">Меконг, 280&nbsp;см</option>
+                <option value="hoian">Хойан, 300&nbsp;см</option>
+                <option value="halong">Халонг, 270&nbsp;см</option>
+                <option value="sapa">Сапа, 310&nbsp;см</option>
+                <option value="naroch">Нарочь, 300&nbsp;см</option>
+                <option value="hanoi">Ханой, на стойке</option>
+              </select>
+            </label>
+            <div class="field">
+              <label for="hang-distance">Расстояние между опорами</label>
+              <div class="range-row">
+                <input type="range" id="hang-distance" name="distance" min="2" max="5" step="0.1" value="3.4">
+                <output for="hang-distance" id="hang-distance-out">3,4&nbsp;м</output>
+              </div>
+            </div>
+            <dl class="hang-result">
+              <div><dt>Высота крепления</dt><dd id="hang-height">—</dd></div>
+              <div><dt>Верёвка с каждой стороны</dt><dd id="hang-rope">—</dd></div>
+              <div><dt>Сиденье над землёй</dt><dd>около 45&nbsp;см</dd></div>
+            </dl>
+            <p class="hang-verdict" id="hang-verdict" role="status" aria-live="polite"></p>
+          </form>
+          <figure class="hang-figure">
+            <svg class="hang-art" id="hang-art" viewBox="0 60 640 300" role="img" aria-label="Схема: гамак между двумя опорами с размерами"></svg>
+            <figcaption>Расчёт примерный. Крепите только к живым деревьям толще 20&nbsp;см или к крюкам в бетоне и кирпиче — не в гипсокартон.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Accessories ===================== -->
+    <section class="extras" id="extras" aria-labelledby="extras-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="extras-title">Что взять к гамаку</h2>
+          <p>Добавьте в заказ — привезём вместе с гамаком в одной посылке.</p>
+        </div>
+        <ul class="extras-list">
+          <li class="extra" data-extra="straps">
+            <svg class="extra-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10v30M42 10v30M6 18c8 2 12 4 14 6M42 18c-8 2-12 4-14 6"/><circle cx="22" cy="25" r="3"/><circle cx="26" cy="25" r="3"/></svg>
+            <h3>Стропы для деревьев</h3>
+            <p>Две ленты по 3&nbsp;м с карабинами. Широкая лента не режет кору, а петли позволяют менять высоту без узлов.</p>
+            <p class="extra-price">35&nbsp;BYN</p>
+            <button class="btn btn-line btn-toggle" type="button" aria-pressed="false" aria-label="Стропы для деревьев: добавить в заказ" data-extra-toggle="straps">В заказ</button>
+          </li>
+          <li class="extra" data-extra="hooks">
+            <svg class="extra-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8h10v32H6M16 20h12a6 6 0 0 1 6 6v4a6 6 0 0 1-12 0"/></svg>
+            <h3>Крепёж в стену</h3>
+            <p>Два анкерных крюка М10 для бетона и кирпича, держат до 300&nbsp;кг. Подходят и для потолочной балки.</p>
+            <p class="extra-price">25&nbsp;BYN</p>
+            <button class="btn btn-line btn-toggle" type="button" aria-pressed="false" aria-label="Крепёж в стену: добавить в заказ" data-extra-toggle="hooks">В заказ</button>
+          </li>
+          <li class="extra" data-extra="net">
+            <svg class="extra-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 10h40M24 10 8 38h32z"/><path d="M14 28h20M18 20h12M24 10v28"/></svg>
+            <h3>Москитная сетка</h3>
+            <p>На молнии, натягивается на шнур над гамаком. Подходит ко всем моделям на кольцах; у «Нарочи» уже в комплекте.</p>
+            <p class="extra-price">45&nbsp;BYN</p>
+            <button class="btn btn-line btn-toggle" type="button" aria-pressed="false" aria-label="Москитная сетка: добавить в заказ" data-extra-toggle="net">В заказ</button>
+          </li>
+          <li class="extra" data-extra="tarp">
+            <svg class="extra-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 30 24 12l20 18M24 12v-4M10 30v8M38 30v8"/><path d="M14 36c4 3 16 3 20 0"/></svg>
+            <h3>Тент от дождя</h3>
+            <p>3&nbsp;×&nbsp;3&nbsp;м, нейлон с пропиткой, шесть точек крепления. Вешается над гамаком скатом, чтобы дождь стекал в стороны.</p>
+            <p class="extra-price">69&nbsp;BYN</p>
+            <button class="btn btn-line btn-toggle" type="button" aria-pressed="false" aria-label="Тент от дождя: добавить в заказ" data-extra-toggle="tarp">В заказ</button>
+          </li>
+          <li class="extra" data-extra="pillow">
+            <svg class="extra-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16c0-4 4-6 16-6s16 2 16 6v16c0 4-4 6-16 6S8 36 8 32z"/><path d="M8 24h-4M40 24h4"/></svg>
+            <h3>Подушка</h3>
+            <p>Хлопковая, 40&nbsp;×&nbsp;30&nbsp;см, с завязками — не упадёт, когда раскачаетесь. Чехол снимается и стирается.</p>
+            <p class="extra-price">29&nbsp;BYN</p>
+            <button class="btn btn-line btn-toggle" type="button" aria-pressed="false" aria-label="Подушка: добавить в заказ" data-extra-toggle="pillow">В заказ</button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== Route ===================== -->
     <section class="route" id="route" aria-labelledby="route-title">
       <div class="wrap">
         <div class="section-head">
@@ -286,8 +798,8 @@
           <div>
             <h3>Доставка</h3>
             <dl class="terms">
-              <div><dt>Минск</dt><dd>Курьером на следующий день. Бесплатно от 200 BYN, иначе 10 BYN.</dd></div>
-              <div><dt>Вся Беларусь</dt><dd>Европочтой или Белпочтой за 2–3 дня, от 6 BYN.</dd></div>
+              <div><dt>Минск</dt><dd>Курьером на следующий день. Бесплатно от 200&nbsp;BYN, иначе 10&nbsp;BYN.</dd></div>
+              <div><dt>Вся Беларусь</dt><dd>Европочтой или Белпочтой за 2–3 дня, от 6&nbsp;BYN.</dd></div>
               <div><dt>Подъём и установка</dt><dd>Для стойки «Ханой» в Минске соберём раму на месте бесплатно.</dd></div>
             </dl>
           </div>
@@ -308,20 +820,36 @@
         <h2 id="faq-title">Вопросы</h2>
         <div class="faq-list">
           <details>
+            <summary>Чем сетка отличается от ткани?</summary>
+            <p>Сетка («Меконг», «Халонг», «Ханой») продувается, легче и быстрее сохнет — лучше для жары. Ткань («Хойан», «Сапа», «Нарочь») мягче, не оставляет следов на коже и теплее — лучше для прохладных вечеров и для двоих.</p>
+          </details>
+          <details>
             <summary>Выдержит ли гамак двоих?</summary>
-            <p>Да, если общий вес не больше нагрузки модели. Для двоих лучше подходят «Хойан» и «Сапа»: у них самое широкое ложе и запас прочности до 180–200 кг.</p>
+            <p>Да, если общий вес не больше нагрузки модели. Для двоих лучше всего подходят «Хойан» с самым широким ложем, 160&nbsp;см, и «Сапа» с нагрузкой до 200&nbsp;кг. «Нарочь» тоже выдержит двоих — до 180&nbsp;кг.</p>
           </details>
           <details>
             <summary>Как повесить гамак, если нет деревьев?</summary>
-            <p>Возьмите «Ханой» со складной стойкой или закрепите любой гамак на двух крюках в стене или балке. Расстояние между точками крепления — от 2,5 до 3,5 метров, высота — около 1,8 метра.</p>
+            <p>Возьмите «Ханой» со складной стойкой или закрепите любой гамак на двух крюках в стене или балке. Расстояние между точками крепления — от 2,8 до 4 метров, высота — 1,4–1,7 метра. Точные цифры для вашей модели посчитает <a href="#hang">калькулятор</a>.</p>
+          </details>
+          <details>
+            <summary>Можно ли повесить гамак в квартире?</summary>
+            <p>Можно, если стены из бетона или кирпича: нужны анкерные крюки, их мы продаём в <a href="#extras">аксессуарах</a>. В гипсокартон и пустотелые перегородки гамак не вешайте. Если сверлить не хочется, подойдёт «Ханой».</p>
+          </details>
+          <details>
+            <summary>Можно ли спать в гамаке всю ночь?</summary>
+            <p>Да. Ложитесь по диагонали, от одного края к другому: так ложе становится почти ровным и спина не сгибается. Для ночёвки у воды берите «Нарочь» с москитной сеткой или добавьте сетку и тент к любой модели на кольцах.</p>
           </details>
           <details>
             <summary>Как стирать?</summary>
-            <p>Вручную в тёплой воде с мягким средством, кольца держите снаружи, чтобы шнур не запутался. Сушите в расправленном виде в тени.</p>
+            <p>Вручную в воде не горячее 30&nbsp;°C с мягким средством, кольца держите снаружи, чтобы шнур не запутался. Сушите в расправленном виде в тени. Подробности для каждой модели — в разделе «Уход» на её карточке.</p>
           </details>
           <details>
             <summary>Можно ли оставить гамак на улице на зиму?</summary>
             <p>Лучше снять. «Халонг» переживёт дождь и солнце, но мороз и снег сокращают срок службы любого шнура. Храните гамак сухим, свернув вокруг колец.</p>
+          </details>
+          <details>
+            <summary>Есть ли гарантия?</summary>
+            <p>Да: 12&nbsp;месяцев на тканевые и хлопковые гамаки, 24&nbsp;месяца на «Халонг» и на раму «Ханоя». Если разошёлся шов или узел, починим или заменим гамак.</p>
           </details>
           <details>
             <summary>Что, если гамак не подойдёт?</summary>
@@ -331,24 +859,56 @@
       </div>
     </section>
 
+    <!-- ===================== Order ===================== -->
     <section class="order" id="order" aria-labelledby="order-title">
       <div class="wrap order-wrap">
         <div class="order-intro">
           <h2 id="order-title">Заказать гамак</h2>
           <p>Оставьте телефон, и мы перезвоним в течение рабочего дня: уточним модель, адрес и удобное время доставки.</p>
+          <div class="summary" id="order-summary">
+            <h3>Ваш заказ</h3>
+            <ul class="summary-lines" id="summary-lines"></ul>
+            <p class="summary-total" aria-live="polite"><span>Итого</span><strong id="summary-total">—</strong></p>
+            <p class="summary-note" id="summary-note"></p>
+          </div>
         </div>
         <form class="order-form" id="order-form" novalidate data-endpoint="">
           <label class="field">
             <span>Модель</span>
             <select name="model" id="order-model">
-              <option value="Меконг">Меконг, 129 BYN</option>
-              <option value="Хойан">Хойан, 189 BYN</option>
-              <option value="Халонг">Халонг, 159 BYN</option>
-              <option value="Сапа">Сапа, 239 BYN</option>
-              <option value="Ханой">Ханой, 349 BYN</option>
-              <option value="Нарочь">Нарочь, 279 BYN</option>
+              <option value="mekong">Меконг, 129&nbsp;BYN</option>
+              <option value="hoian">Хойан, 189&nbsp;BYN</option>
+              <option value="halong">Халонг, 159&nbsp;BYN</option>
+              <option value="sapa">Сапа, 239&nbsp;BYN</option>
+              <option value="hanoi">Ханой, 349&nbsp;BYN</option>
+              <option value="naroch">Нарочь, 279&nbsp;BYN</option>
             </select>
           </label>
+          <label class="field">
+            <span>Цвет</span>
+            <select name="color" id="order-color"></select>
+          </label>
+          <div class="field">
+            <label for="order-qty">Количество</label>
+            <div class="stepper">
+              <button type="button" data-step="-1" aria-label="Меньше">−</button>
+              <input id="order-qty" name="qty" type="number" inputmode="numeric" min="1" max="10" value="1">
+              <button type="button" data-step="1" aria-label="Больше">+</button>
+            </div>
+          </div>
+          <fieldset class="field choice">
+            <legend>Доставка</legend>
+            <label class="radio"><input type="radio" name="delivery" value="minsk" checked> <span>Курьер по Минску</span></label>
+            <label class="radio"><input type="radio" name="delivery" value="post"> <span>Почта по Беларуси</span></label>
+          </fieldset>
+          <fieldset class="field field-wide choice extras-choice">
+            <legend>Аксессуары</legend>
+            <label class="check"><input type="checkbox" name="extras" value="straps"> <span>Стропы для деревьев, 35&nbsp;BYN</span></label>
+            <label class="check"><input type="checkbox" name="extras" value="hooks"> <span>Крепёж в стену, 25&nbsp;BYN</span></label>
+            <label class="check"><input type="checkbox" name="extras" value="net"> <span>Москитная сетка, 45&nbsp;BYN</span></label>
+            <label class="check"><input type="checkbox" name="extras" value="tarp"> <span>Тент от дождя, 69&nbsp;BYN</span></label>
+            <label class="check"><input type="checkbox" name="extras" value="pillow"> <span>Подушка, 29&nbsp;BYN</span></label>
+          </fieldset>
           <label class="field">
             <span>Имя</span>
             <input name="name" autocomplete="name" required>
@@ -357,9 +917,9 @@
             <span>Телефон</span>
             <input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+375 29 000-00-00" required>
           </label>
-          <label class="field">
-            <span>Город</span>
-            <input name="city" autocomplete="address-level2" placeholder="Минск">
+          <label class="field field-wide">
+            <span>Город и адрес</span>
+            <input name="city" autocomplete="street-address" placeholder="Город, улица, дом">
           </label>
           <label class="field field-wide">
             <span>Комментарий</span>
@@ -376,10 +936,24 @@
 
   <footer class="site-footer">
     <div class="wrap footer-wrap">
-      <p class="footer-brand">Gamakup</p>
-      <p>Гамаки из Вьетнама с доставкой по Беларуси</p>
-      <p>Учредители: Ахраменко Антон Дмитриевич (50%), Осипчик Дана (50%)</p>
-      <p>© 2026 Gamakup</p>
+      <div>
+        <p class="footer-brand">Gamakup</p>
+        <p>Гамаки из Вьетнама с доставкой по Беларуси</p>
+      </div>
+      <nav class="footer-nav" aria-label="Разделы в подвале">
+        <a href="#models">Модели</a>
+        <a href="#pick">Подбор</a>
+        <a href="#compare">Сравнение</a>
+        <a href="#hang">Как повесить</a>
+        <a href="#extras">Аксессуары</a>
+        <a href="#route">Как привозим</a>
+        <a href="#delivery">Доставка и оплата</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <div class="footer-legal">
+        <p>Учредители: Ахраменко Антон Дмитриевич (50%), Осипчик Дана (50%)</p>
+        <p>© 2026 Gamakup</p>
+      </div>
     </div>
   </footer>
 

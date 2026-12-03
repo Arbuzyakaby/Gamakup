@@ -1,4 +1,4 @@
-/* Gamakup — hammock renderer, catalog tabs, order form */
+/* Gamakup — hammock renderer, catalog, quiz, comparison, hang calculator, order form */
 (() => {
   'use strict';
 
@@ -77,11 +77,7 @@
       this.pu = 0.5;
       this.puTarget = 0.5;
 
-      this.g = {};
-      for (const name of ['shadow', 'frame', 'ropes', 'bed', 'net', 'edge', 'bars', 'tassels', 'rings']) {
-        this.g[name] = make('g', { class: `h-${name}` }, svg);
-      }
-      this.buildStatic();
+      this.mount();
 
       hitArea.addEventListener('pointermove', (e) => this.onPointer(e, 1));
       hitArea.addEventListener('pointerdown', (e) => this.onPointer(e, 1.35));
@@ -91,6 +87,27 @@
 
       this.resize();
       if (this.swayOn && !reduceMotion.matches) loop.wake(this);
+    }
+
+    /* All of the hammock lives in one group at the bottom of the svg, so other
+       drawings (dimension lines, labels) can sit on top and survive restyle(). */
+    mount() {
+      if (this.root) this.root.remove();
+      this.root = make('g', { class: 'hammock' });
+      this.svg.insertBefore(this.root, this.svg.firstChild);
+      this.g = {};
+      for (const name of ['shadow', 'frame', 'ropes', 'bed', 'net', 'edge', 'bars', 'tassels', 'rings']) {
+        this.g[name] = make('g', { class: `h-${name}` }, this.root);
+      }
+      this.buildStatic();
+    }
+
+    /* Swap colours and/or layout, e.g. for a colour variant or another model. */
+    restyle(style, layout) {
+      this.s = style;
+      if (layout) this.layout = layout;
+      this.mount();
+      this.resize();
     }
 
     buildStatic() {
@@ -433,6 +450,80 @@
     },
   };
 
+  /* ---------- Model data ----------
+     Prices and sizes repeat what index.html shows; change both together.
+     drop: how far the seat hangs below the rings, as a share of the length.
+     hang: recommended distance between supports, metres. */
+  const MODELS = {
+    mekong: { name: 'Меконг', kind: 'Сетка из хлопкового шнура', price: 129, length: 280, load: 150, drop: 0.3, hang: [3, 3.5],
+      why: 'Лёгкая хлопковая сетка: в жару прохладно, а стоит меньше всех.' },
+    hoian: { name: 'Хойан', kind: 'Хлопковый холст в полоску', price: 189, length: 300, load: 180, drop: 0.28, hang: [3.2, 3.8],
+      why: 'Широкий и мягкий холст: удобно вдвоём, с книгой и с детьми.' },
+    halong: { name: 'Халонг', kind: 'Сетка из нейлона', price: 159, length: 270, load: 160, drop: 0.3, hang: [2.8, 3.4],
+      why: 'Не боится дождя и солнца, сохнет за час и весит меньше килограмма.' },
+    sapa: { name: 'Сапа', kind: 'Ткань индиго с деревянными планками', price: 239, length: 310, load: 200, drop: 0.2, hang: [3.5, 4],
+      why: 'Планки держат ложе раскрытым: лежите ровно, а нагрузка до 200\u00a0кг.' },
+    hanoi: { name: 'Ханой', kind: 'Сетка на складной стойке', price: 349, length: 230, load: 130, stand: true,
+      why: 'Своя стойка: деревья и крюки не нужны, хватит места на балконе.' },
+    naroch: { name: 'Нарочь', kind: 'Сделан во Вьетнаме специально для Беларуси', price: 279, length: 300, load: 180, drop: 0.28, hang: [3.2, 3.8],
+      why: 'Москитная сетка в комплекте и пропитка от росы — для озёр и леса.' },
+  };
+
+  const EXTRAS = {
+    straps: { name: 'Стропы для деревьев', price: 35 },
+    hooks: { name: 'Крепёж в стену', price: 25 },
+    net: { name: 'Москитная сетка', price: 45 },
+    tarp: { name: 'Тент от дождя', price: 69 },
+    pillow: { name: 'Подушка', price: 29 },
+  };
+
+  /* Colour variants: overrides on top of STYLES[model].style.
+     swatch lists the colours shown in the picker. */
+  const recolor = (bands, map) => bands.map((b) => ({ ...b, c: map[b.c] || b.c }));
+  const ink = '#2A2A30';
+  const VARIANTS = {
+    mekong: [
+      { id: 'natural', name: 'Натуральный', swatch: [C.cotton], style: {} },
+      { id: 'indigo', name: 'Индиго', swatch: [C.indigoSoft], style: { cord: C.indigoSoft, edge: C.indigo, ring: C.indigo, rope: C.indigo, tassel: C.indigoSoft } },
+      { id: 'turmeric', name: 'Куркума', swatch: [C.turmeric], style: { cord: C.turmeric, edge: C.cottonDark, ring: C.cottonDark, tassel: C.turmeric } },
+    ],
+    hoian: [
+      { id: 'lanterns', name: 'Фонари', swatch: [C.lotus, C.turmeric, C.jade], style: {} },
+      { id: 'sea', name: 'Море', swatch: [C.jade, '#9CC3B5', C.indigo],
+        style: { tassel: '#9CC3B5', bands: recolor(STYLES.hoian.style.bands, { [C.lotus]: C.jade, [C.turmeric]: '#9CC3B5', [C.jade]: C.indigo, [C.indigo]: C.indigoSoft }) } },
+      { id: 'sunset', name: 'Закат', swatch: [C.cranberry, C.turmeric, C.lotus],
+        style: { tassel: C.lotus, bands: recolor(STYLES.hoian.style.bands, { [C.lotus]: C.cranberry, [C.jade]: C.lotus, [C.indigo]: C.cottonDark }) } },
+    ],
+    halong: [
+      { id: 'jade', name: 'Нефрит', swatch: [C.jade], style: {} },
+      { id: 'indigo', name: 'Индиго', swatch: [C.indigo], style: { cord: C.indigoSoft, edge: C.indigo, rope: C.indigoSoft, ring: C.indigo } },
+      { id: 'lotus', name: 'Лотос', swatch: [C.lotus], style: { cord: C.lotus, edge: '#A93456', rope: C.lotus, ring: C.indigo } },
+    ],
+    sapa: [
+      { id: 'indigo', name: 'Индиго', swatch: [C.indigo], style: {} },
+      { id: 'jade', name: 'Нефрит', swatch: [C.jade], style: { cord: C.jade, edge: C.jade, rope: C.jade, bands: [{ c: C.jade, f: 1 }] } },
+      { id: 'linen', name: 'Небелёный лён', swatch: [C.linen], style: { cord: C.cottonDark, edge: C.cottonDark, rope: C.cottonDark, bands: [{ c: C.linen, f: 1 }], thread: C.indigo } },
+    ],
+    hanoi: [
+      { id: 'lotus', name: 'Рама лотос', swatch: [C.lotus], style: {} },
+      { id: 'indigo', name: 'Рама индиго', swatch: [C.indigo], style: { frame: C.indigo } },
+      { id: 'jade', name: 'Рама нефрит', swatch: [C.jade], style: { frame: C.jade } },
+    ],
+    naroch: [
+      { id: 'red', name: 'Красный узор', swatch: [C.cranberry, C.linen], style: {} },
+      { id: 'black', name: 'Чёрный узор', swatch: [ink, C.linen],
+        style: { edge: ink, tassel: ink, bands: recolor(STYLES.naroch.style.bands, { [C.cranberry]: ink }), ornament: { ...STYLES.naroch.style.ornament, c: ink } } },
+      { id: 'redblack', name: 'Красный с чёрным', swatch: [ink, C.cranberry, C.linen],
+        style: { edge: ink, bands: recolor(STYLES.naroch.style.bands, { [C.cranberry]: ink }) } },
+    ],
+  };
+  const chosenColor = Object.fromEntries(Object.keys(VARIANTS).map((m) => [m, VARIANTS[m][0].id]));
+  const variantOf = (model, id = chosenColor[model]) => VARIANTS[model].find((v) => v.id === id) || VARIANTS[model][0];
+  const styleOf = (model, id) => ({ ...STYLES[model].style, ...variantOf(model, id).style });
+
+  const fmt = (n, digits = 1) => n.toLocaleString('ru-RU', { maximumFractionDigits: digits });
+  const byn = (n) => `${fmt(n, 2)} BYN`;
+
   /* ---------- Hero ---------- */
   const heroSvg = document.getElementById('hero-hammock');
   const hero = document.querySelector('.hero');
@@ -468,12 +559,20 @@
   /* ---------- Catalog ---------- */
   const modelHammocks = {};
   document.querySelectorAll('.model-art').forEach((svg) => {
-    const cfg = STYLES[svg.dataset.model];
-    if (cfg) modelHammocks[svg.dataset.model] = new Hammock(svg, cfg.style, cfg.layout);
+    const id = svg.dataset.model;
+    if (STYLES[id]) modelHammocks[id] = new Hammock(svg, styleOf(id), STYLES[id].layout);
   });
 
   const tabs = [...document.querySelectorAll('.tab')];
-  const select = (tab, focus) => {
+  const tablist = document.querySelector('.catalog-list');
+  if (tablist) {
+    const narrow = window.matchMedia('(max-width: 860px)');
+    const orient = () => tablist.setAttribute('aria-orientation', narrow.matches ? 'horizontal' : 'vertical');
+    narrow.addEventListener('change', orient);
+    orient();
+  }
+  const headerEl = document.querySelector('.site-header');
+  const select = (tab, { focus = false, updateHash = true, reveal = false } = {}) => {
     tabs.forEach((t) => {
       const on = t === tab;
       t.setAttribute('aria-selected', String(on));
@@ -487,27 +586,416 @@
         panel.classList.add('is-entering');
         const h = modelHammocks[t.dataset.model];
         if (h && !reduceMotion.matches) h.kick();
+        // the drawing is at the top of the card: if it's under the header, bring it back into view
+        const headerBottom = headerEl ? headerEl.getBoundingClientRect().bottom : 0;
+        if (reveal && panel.getBoundingClientRect().top < headerBottom) {
+          panel.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+        }
       }
     });
     if (focus) {
       tab.focus();
       tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     }
+    if (updateHash && history.replaceState) history.replaceState(null, '', `#model-${tab.dataset.model}`);
   };
   tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => select(tab, false));
+    tab.addEventListener('click', () => select(tab, { reveal: true }));
     tab.addEventListener('keydown', (e) => {
       const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
       if (e.key in keys) {
         e.preventDefault();
-        select(tabs[(i + keys[e.key] + tabs.length) % tabs.length], true);
+        select(tabs[(i + keys[e.key] + tabs.length) % tabs.length], { focus: true, reveal: true });
       } else if (e.key === 'Home') {
-        e.preventDefault(); select(tabs[0], true);
+        e.preventDefault(); select(tabs[0], { focus: true, reveal: true });
       } else if (e.key === 'End') {
-        e.preventDefault(); select(tabs[tabs.length - 1], true);
+        e.preventDefault(); select(tabs[tabs.length - 1], { focus: true, reveal: true });
       }
     });
   });
+
+  /* Open a model from anywhere on the page: quiz result, comparison table, #model-… links */
+  const scrollBehavior = () => (reduceMotion.matches ? 'auto' : 'smooth');
+  const showModel = (id, { scroll = true } = {}) => {
+    const tab = tabs.find((t) => t.dataset.model === id);
+    if (!tab) return;
+    select(tab);
+    if (scroll) document.getElementById('models').scrollIntoView({ behavior: scrollBehavior() });
+  };
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('[data-show]');
+    if (!link) return;
+    e.preventDefault();
+    showModel(link.dataset.show);
+  });
+  const fromHash = () => {
+    const m = location.hash.match(/^#model-(\w+)$/);
+    if (m && MODELS[m[1]]) showModel(m[1]);
+  };
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+
+  /* Colour picker in each card: recolours the drawing and the order form */
+  const colorListeners = [];
+  const setColor = (model, id) => {
+    chosenColor[model] = id;
+    if (modelHammocks[model]) modelHammocks[model].restyle(styleOf(model));
+    document.querySelectorAll(`.colors[data-colors="${model}"] input`).forEach((r) => { r.checked = r.value === id; });
+    const label = document.querySelector(`.colors[data-colors="${model}"] .colors-name`);
+    if (label) label.textContent = variantOf(model).name;
+    colorListeners.forEach((fn) => fn(model, id));
+  };
+  const swatchBg = (cols) => cols.length === 1
+    ? cols[0]
+    : `linear-gradient(90deg, ${cols.map((c, i) => `${c} ${(i / cols.length) * 100}% ${((i + 1) / cols.length) * 100}%`).join(', ')})`;
+
+  document.querySelectorAll('.colors[data-colors]').forEach((box) => {
+    const model = box.dataset.colors;
+    const variants = VARIANTS[model];
+    if (!variants) return;
+    const fs = document.createElement('fieldset');
+    fs.className = 'colors-set';
+    const legend = document.createElement('legend');
+    legend.innerHTML = 'Цвет: <span class="colors-name"></span>';
+    legend.querySelector('.colors-name').textContent = variantOf(model).name;
+    fs.appendChild(legend);
+    const row = document.createElement('div');
+    row.className = 'colors-row';
+    variants.forEach((v) => {
+      const label = document.createElement('label');
+      label.className = 'swatch';
+      label.title = v.name;
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = `color-${model}`;
+      input.value = v.id;
+      input.checked = v.id === chosenColor[model];
+      input.setAttribute('aria-label', v.name);
+      input.addEventListener('change', () => setColor(model, v.id));
+      const dot = document.createElement('span');
+      dot.className = 'swatch-dot';
+      dot.style.background = swatchBg(v.swatch);
+      label.append(input, dot);
+      row.appendChild(label);
+    });
+    fs.appendChild(row);
+    box.appendChild(fs);
+  });
+
+  /* ---------- Quiz ---------- */
+  const QUESTIONS = [
+    {
+      q: 'Где будете отдыхать?',
+      options: [
+        { label: 'В саду или на даче', note: 'Есть деревья или столбы', score: { mekong: 2, hoian: 2, sapa: 2, naroch: 1, halong: 1 } },
+        { label: 'На балконе или в квартире', note: 'Деревьев нет', score: { hanoi: 5, mekong: 1, hoian: 1 }, needsHooks: true },
+        { label: 'На природе', note: 'Лес, озеро, поход', score: { naroch: 3, halong: 3, mekong: 1 } },
+        { label: 'На веранде или в беседке', note: 'Под крышей', score: { hoian: 2, sapa: 2, mekong: 1, hanoi: 1 } },
+      ],
+    },
+    {
+      q: 'Сколько человек будет лежать?',
+      options: [
+        { label: 'Один', note: 'Только я', score: { mekong: 1, halong: 1, hanoi: 1 } },
+        { label: 'Двое', note: 'Или взрослый с ребёнком', score: { hoian: 3, sapa: 3, naroch: 1 }, exclude: ['mekong', 'halong', 'hanoi'] },
+      ],
+    },
+    {
+      q: 'Что для вас важнее всего?',
+      options: [
+        { label: 'Прохлада', note: 'Чтобы не было жарко', score: { mekong: 3, halong: 2, hanoi: 1 } },
+        { label: 'Мягкость', note: 'Чтобы было как в коконе', score: { hoian: 3, naroch: 2, mekong: 1 } },
+        { label: 'Не бояться погоды', note: 'Дождь, роса, солнце', score: { halong: 3, naroch: 2, hanoi: 1 } },
+        { label: 'Лежать ровно', note: 'Читать, работать с ноутбуком', score: { sapa: 4, hanoi: 1 } },
+      ],
+    },
+    {
+      q: 'На какую сумму рассчитываете?',
+      options: [
+        { label: 'До 200 BYN', note: '', score: {}, maxPrice: 200 },
+        { label: 'До 300 BYN', note: '', score: {}, maxPrice: 300 },
+        { label: 'Не важно', note: 'Главное — чтобы подошёл', score: {} },
+      ],
+    },
+  ];
+
+  const quiz = document.getElementById('quiz');
+  if (quiz) {
+    const answers = [];
+    let step = 0;
+
+    const el = (tag, cls, text) => {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    };
+
+    /* Scores rank the models; budget and "two people" are hard limits.
+       If the limits leave fewer than two models, the closest ones fill in. */
+    const rank = () => {
+      const score = Object.fromEntries(Object.keys(MODELS).map((m) => [m, 0]));
+      const out = new Set();
+      answers.forEach((a, i) => {
+        const o = QUESTIONS[i].options[a];
+        for (const m in o.score) score[m] += o.score[m];
+        (o.exclude || []).forEach((m) => out.add(m));
+        if (o.maxPrice) Object.keys(MODELS).forEach((m) => { if (MODELS[m].price > o.maxPrice) out.add(m); });
+      });
+      // ties go to the cheaper model
+      const order = Object.keys(score).sort((a, b) => score[b] - score[a] || MODELS[a].price - MODELS[b].price);
+      const fit = order.filter((m) => !out.has(m));
+      return fit.length ? fit : order.slice(0, 1);
+    };
+
+    const renderQuestion = (focus = false) => {
+      const Q = QUESTIONS[step];
+      quiz.replaceChildren();
+      const card = el('div', 'quiz-card');
+      const head = el('div', 'quiz-head');
+      head.appendChild(el('p', 'quiz-progress', `Вопрос ${step + 1} из ${QUESTIONS.length}`));
+      const bar = el('div', 'quiz-bar');
+      bar.style.setProperty('--p', (step / QUESTIONS.length).toFixed(3));
+      bar.setAttribute('aria-hidden', 'true');
+      head.appendChild(bar);
+      card.appendChild(head);
+
+      const title = el('h3', 'quiz-q', Q.q);
+      title.tabIndex = -1;
+      card.appendChild(title);
+
+      const opts = el('div', 'quiz-options');
+      Q.options.forEach((o, i) => {
+        const b = el('button', 'option');
+        b.type = 'button';
+        b.setAttribute('aria-pressed', String(answers[step] === i));
+        b.appendChild(el('span', 'option-title', o.label));
+        if (o.note) b.appendChild(el('span', 'option-note', o.note));
+        b.addEventListener('click', () => {
+          answers[step] = i;
+          answers.length = step + 1;
+          step += 1;
+          if (step < QUESTIONS.length) renderQuestion(true); else renderResult();
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+
+      if (step > 0) {
+        const back = el('button', 'link-back', 'Назад');
+        back.type = 'button';
+        back.addEventListener('click', () => { step -= 1; renderQuestion(true); });
+        card.appendChild(back);
+      }
+      quiz.appendChild(card);
+      if (focus) title.focus({ preventScroll: true });
+    };
+
+    const renderResult = () => {
+      const [best, second] = rank();
+      const m = MODELS[best];
+      quiz.replaceChildren();
+      const card = el('div', 'quiz-card quiz-result');
+
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('class', 'quiz-art');
+      svg.setAttribute('viewBox', '0 0 640 360');
+      svg.setAttribute('aria-hidden', 'true');
+      card.appendChild(svg);
+
+      const body = el('div', 'quiz-result-body');
+      body.appendChild(el('p', 'quiz-progress', 'Вам подойдёт'));
+      const title = el('h3', 'quiz-q', m.name);
+      title.tabIndex = -1;
+      body.appendChild(title);
+      body.appendChild(el('p', 'kind', m.kind));
+      body.appendChild(el('p', null, m.why));
+      const alt = el('p', 'quiz-alt');
+      if (second) {
+        alt.append('Ещё посмотрите ');
+        const altLink = el('a', null, `«${MODELS[second].name}»`);
+        altLink.href = `#model-${second}`;
+        altLink.dataset.show = second;
+        alt.append(altLink, ` — ${MODELS[second].why.charAt(0).toLowerCase()}${MODELS[second].why.slice(1)}`);
+      } else {
+        alt.textContent = 'С такими условиями подходит только эта модель.';
+      }
+      body.appendChild(alt);
+      if (QUESTIONS[0].options[answers[0]].needsHooks && !MODELS[best].stand) {
+        const hooks = el('p', 'quiz-alt');
+        const link = el('a', null, 'крюки в стену');
+        link.href = '#extras';
+        hooks.append('Деревьев нет — понадобятся ', link, `: между ними нужно ${fmt(MODELS[best].hang[0])}–${fmt(MODELS[best].hang[1])}\u00a0м.`);
+        body.appendChild(hooks);
+      }
+
+      const actions = el('div', 'quiz-actions');
+      const more = el('a', 'btn', 'Подробнее о модели');
+      more.href = `#model-${best}`;
+      more.dataset.show = best;
+      const order = el('a', 'btn btn-line', `Заказать за ${m.price} BYN`);
+      order.href = '#order';
+      order.dataset.order = best;
+      const again = el('button', 'link-back', 'Пройти заново');
+      again.type = 'button';
+      again.addEventListener('click', () => { answers.length = 0; step = 0; renderQuestion(true); });
+      actions.append(more, order, again);
+      body.appendChild(actions);
+      card.appendChild(body);
+      quiz.appendChild(card);
+
+      const h = new Hammock(svg, styleOf(best), STYLES[best].layout);
+      if (!reduceMotion.matches) h.kick(0.6);
+      title.focus({ preventScroll: true });
+    };
+
+    renderQuestion();
+  }
+
+  /* ---------- Comparison table: sort by column ---------- */
+  const table = document.getElementById('compare-table');
+  if (table) {
+    const tbody = table.tBodies[0];
+    const heads = [...table.querySelectorAll('th[aria-sort]')];
+    heads.forEach((th) => {
+      const btn = th.querySelector('button');
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.sort;
+        const dir = th.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending';
+        heads.forEach((h) => h.setAttribute('aria-sort', 'none'));
+        th.setAttribute('aria-sort', dir);
+        const rows = [...tbody.rows].sort((a, b) => {
+          const d = parseFloat(a.dataset[key]) - parseFloat(b.dataset[key]);
+          return dir === 'ascending' ? d : -d;
+        });
+        tbody.append(...rows);
+      });
+    });
+  }
+
+  /* ---------- Hang calculator ----------
+     Rule of thumb: under load the rings sit about 80% of the hammock's length
+     apart, ropes run at 30° and the seat ends up about 45 cm off the ground. */
+  const SEAT = 0.45;
+  const ANGLE = Math.PI / 6;
+  const hangCalc = (id, D) => {
+    const m = MODELS[id];
+    const L = m.length / 100;
+    const span = 0.8 * L;
+    let s = span, drop = m.drop * L;
+    if (D < span + 0.2) {            // supports closer than the hammock wants: more slack, more sag
+      s = Math.max(0.6, D - 0.2);
+      drop += (span - s) * 0.7;
+    }
+    const run = (D - s) / 2;
+    const rope = run / Math.cos(ANGLE);
+    const rise = run * Math.tan(ANGLE);
+    return { s, drop, rope, rise, height: SEAT + drop + rise };
+  };
+
+  const hangForm = document.getElementById('hang-form');
+  const hangSvg = document.getElementById('hang-art');
+  if (hangForm && hangSvg) {
+    const modelEl = document.getElementById('hang-model');
+    const distEl = document.getElementById('hang-distance');
+    const distOut = document.getElementById('hang-distance-out');
+    const heightEl = document.getElementById('hang-height');
+    const ropeEl = document.getElementById('hang-rope');
+    const verdictEl = document.getElementById('hang-verdict');
+
+    const K = 100, G = 316, CX = 320;   // px per metre, ground line, centre
+    const state = { id: modelEl.value, D: parseFloat(distEl.value) };
+
+    const treeLayout = () => {
+      const r = hangCalc(state.id, state.D);
+      const pxL = CX - (state.D / 2) * K, pxR = CX + (state.D / 2) * K;
+      const attachY = G - r.height * K;
+      const ringY = attachY + r.rise * K;
+      const st = styleOf(state.id);
+      const width = 44;
+      const sag = Math.max(4, G - SEAT * K - ringY - width * (st.depth ?? 0.34));
+      return {
+        x0: CX - (r.s / 2) * K, x1: CX + (r.s / 2) * K, y0: ringY, y1: ringY,
+        sag, width, ground: G, dentDepth: 22, ringR: 5, tassel: 12, cell: 12, nv: 7,
+        anchorL: [pxL, attachY], anchorR: [pxR, attachY],
+        posts: `M${r1(pxL)} ${r1(attachY - 24)}L${r1(pxL)} ${G}M${r1(pxR)} ${r1(attachY - 24)}L${r1(pxR)} ${G}`,
+      };
+    };
+
+    const hangStyle = () => ({ ...styleOf(state.id), post: C.woodLight, shadowOpacity: 0.08 });
+    const hangHammock = new Hammock(hangSvg, hangStyle(), treeLayout);
+
+    const dims = make('g', { class: 'dims' }, hangSvg);
+    make('path', { class: 'dims-ground', d: `M20 ${G}H620` }, dims);
+    const hLine = make('path', { class: 'dims-line' }, dims);
+    const hText = make('text', { class: 'dims-text', 'text-anchor': 'middle' }, dims);
+    const vLine = make('path', { class: 'dims-line' }, dims);
+    const vText = make('text', { class: 'dims-text', 'text-anchor': 'start' }, dims);
+    const dotL = make('circle', { class: 'dims-dot', r: 4 }, dims);
+    const dotR = make('circle', { class: 'dims-dot', r: 4 }, dims);
+
+    const cm = (m) => `${Math.round((m * 100) / 5) * 5} см`;
+
+    const update = () => {
+      state.id = modelEl.value;
+      state.D = parseFloat(distEl.value);
+      const m = MODELS[state.id];
+      distOut.textContent = `${fmt(state.D)} м`;
+
+      if (m.stand) {
+        distEl.disabled = true;
+        distOut.textContent = '—';
+        hangHammock.restyle(hangStyle(), () => STYLES.hanoi.layout(640, 360));
+        dims.style.display = 'none';
+        heightEl.textContent = 'не нужно';
+        ropeEl.textContent = 'не нужна';
+        verdictEl.className = 'hang-verdict is-ok';
+        verdictEl.textContent = '«Ханою» деревья и крюки не нужны: поставьте раму на ровный пол. Рама занимает 240\u00a0×\u00a090\u00a0см.';
+        return;
+      }
+      distEl.disabled = false;
+      dims.style.display = '';
+      hangHammock.restyle(hangStyle(), treeLayout);
+
+      const r = hangCalc(state.id, state.D);
+      heightEl.textContent = cm(r.height);
+      ropeEl.textContent = cm(r.rope);
+
+      const pxL = CX - (state.D / 2) * K, pxR = CX + (state.D / 2) * K;
+      const attachY = G - r.height * K;
+      hLine.setAttribute('d', `M${r1(pxL)} ${G + 22}H${r1(pxR)}M${r1(pxL)} ${G + 16}v12M${r1(pxR)} ${G + 16}v12`);
+      hText.setAttribute('x', CX); hText.setAttribute('y', G + 18);
+      hText.textContent = `${fmt(state.D)} м`;
+      vLine.setAttribute('d', `M${r1(pxL - 14)} ${G}V${r1(attachY)}M${r1(pxL - 20)} ${r1(attachY)}h12M${r1(pxL - 20)} ${G}h12`);
+      vText.setAttribute('x', r1(pxL + 14)); vText.setAttribute('y', r1((G + attachY) / 2 + 5));
+      vText.textContent = cm(r.height);
+      [dotL, dotR].forEach((d, i) => { d.setAttribute('cx', r1(i ? pxR : pxL)); d.setAttribute('cy', r1(attachY)); });
+
+      const [lo, hi] = m.hang;
+      let text, kind = 'ok';
+      if (state.D < lo) {
+        kind = 'warn';
+        text = `Опоры ближе, чем нужно гамаку «${m.name}»: гамак сожмётся в тесный кокон, лежать будет неудобно. Лучше от ${fmt(lo)} м. Нет места — посмотрите «Ханой» на стойке.`;
+      } else if (r.rope > 1.5) {
+        kind = 'warn';
+        text = `Верёвок из комплекта по 2 м не хватит с запасом на узел. Возьмите стропы по 3 м из аксессуаров или повесьте гамак ближе — до ${fmt(hi)} м.`;
+      } else if (r.height > 2) {
+        kind = 'warn';
+        text = 'Крепление выше 2 метров: понадобится стремянка. Если можно, сократите расстояние.';
+      } else if (state.D > hi) {
+        text = `Можно, но для гамака «${m.name}» удобнее ${fmt(lo)}–${fmt(hi)} м: верёвки короче, гамак меньше раскачивается.`;
+      } else {
+        text = `Хорошее расстояние для гамака «${m.name}». Верёвок из комплекта хватит.`;
+      }
+      verdictEl.className = `hang-verdict is-${kind}`;
+      verdictEl.textContent = text;
+    };
+
+    hangForm.addEventListener('input', update);
+    hangForm.addEventListener('submit', (e) => e.preventDefault());
+    colorListeners.push((model) => { if (model === state.id) update(); });
+    update();
+  }
 
   /* ---------- Founders ---------- */
   const foundersSvg = document.getElementById('founders-art');
@@ -539,27 +1027,134 @@
   const form = document.getElementById('order-form');
   const status = document.getElementById('form-status');
   const modelSelect = document.getElementById('order-model');
-  const names = { mekong: 'Меконг', hoian: 'Хойан', halong: 'Халонг', sapa: 'Сапа', hanoi: 'Ханой', naroch: 'Нарочь' };
+  const colorSelect = document.getElementById('order-color');
+  const qtyInput = document.getElementById('order-qty');
 
-  document.querySelectorAll('[data-order]').forEach((a) => {
-    a.addEventListener('click', () => {
-      if (modelSelect) modelSelect.value = names[a.dataset.order];
+  const fillColors = () => {
+    if (!colorSelect || !modelSelect) return;
+    const model = modelSelect.value;
+    colorSelect.replaceChildren(...VARIANTS[model].map((v) => new Option(v.name, v.id, false, v.id === chosenColor[model])));
+  };
+
+  const qty = () => Math.min(10, Math.max(1, parseInt(qtyInput && qtyInput.value, 10) || 1));
+  const chosenExtras = () => (form ? [...form.querySelectorAll('input[name="extras"]:checked')].map((i) => i.value) : []);
+
+  const summaryLines = document.getElementById('summary-lines');
+  const summaryTotal = document.getElementById('summary-total');
+  const summaryNote = document.getElementById('summary-note');
+
+  const quote = () => {
+    const model = modelSelect ? modelSelect.value : 'mekong';
+    const m = MODELS[model];
+    const n = qty();
+    const extras = chosenExtras();
+    const lines = [{ label: `${m.name}, ${variantOf(model, colorSelect && colorSelect.value).name.toLowerCase()}${n > 1 ? ` × ${n}` : ''}`, sum: m.price * n }];
+    extras.forEach((x) => lines.push({ label: EXTRAS[x].name, sum: EXTRAS[x].price }));
+    const subtotal = lines.reduce((a, l) => a + l.sum, 0);
+    const delivery = form ? form.elements.delivery.value : 'minsk';
+    let ship, shipLabel, from = false;
+    if (delivery === 'minsk') {
+      ship = subtotal >= 200 ? 0 : 10;
+      shipLabel = 'Курьер по Минску';
+    } else {
+      ship = 6; from = true;
+      shipLabel = 'Почта по Беларуси';
+    }
+    const notes = [];
+    if (delivery === 'minsk' && ship > 0) notes.push(`До бесплатной доставки по Минску не хватает ${byn(200 - subtotal)}.`);
+    if (delivery === 'minsk' && model === 'hanoi') notes.push('Раму «Ханоя» соберём на месте бесплатно.');
+    if (model === 'naroch' && extras.includes('net')) notes.push('У «Нарочи» москитная сетка уже есть в комплекте.');
+    if (from) notes.push('Точную стоимость почты назовём при звонке: она зависит от веса посылки.');
+    return { model, n, extras, lines, subtotal, ship, shipLabel, from, total: subtotal + ship, notes };
+  };
+
+  const renderSummary = () => {
+    if (!summaryLines) return;
+    const q = quote();
+    const li = (label, value) => {
+      const row = document.createElement('li');
+      const a = document.createElement('span'); a.textContent = label;
+      const b = document.createElement('span'); b.textContent = value;
+      row.append(a, b);
+      return row;
+    };
+    summaryLines.replaceChildren(
+      ...q.lines.map((l) => li(l.label, byn(l.sum))),
+      li(q.shipLabel, q.ship === 0 ? 'бесплатно' : `${q.from ? 'от ' : ''}${byn(q.ship)}`),
+    );
+    summaryTotal.textContent = `${q.from ? 'от ' : ''}${byn(q.total)}`;
+    summaryNote.textContent = q.notes.join(' ');
+  };
+
+  const syncExtraButtons = () => {
+    const on = new Set(chosenExtras());
+    document.querySelectorAll('[data-extra-toggle]').forEach((b) => {
+      const pressed = on.has(b.dataset.extraToggle);
+      b.setAttribute('aria-pressed', String(pressed));
+    });
+  };
+
+  // "Order" buttons anywhere on the page (cards, quiz result) pick the model and its colour
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-order]');
+    if (!a || !modelSelect) return;
+    modelSelect.value = a.dataset.order;
+    fillColors();
+    renderSummary();
+  });
+
+  // Accessory cards toggle the matching checkbox in the form
+  document.querySelectorAll('[data-extra-toggle]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const box = form && form.querySelector(`input[name="extras"][value="${b.dataset.extraToggle}"]`);
+      if (!box) return;
+      box.checked = !box.checked;
+      syncExtraButtons();
+      renderSummary();
     });
   });
 
+  // Picking a colour in a card carries over to the form if that model is selected
+  colorListeners.push((model, id) => {
+    if (modelSelect && modelSelect.value === model && colorSelect) {
+      colorSelect.value = id;
+      renderSummary();
+    }
+  });
+
   if (form) {
+    fillColors();
+    renderSummary();
+
+    form.querySelectorAll('[data-step]').forEach((b) => {
+      b.addEventListener('click', () => {
+        qtyInput.value = Math.min(10, Math.max(1, qty() + Number(b.dataset.step)));
+        renderSummary();
+      });
+    });
+    qtyInput.addEventListener('blur', () => { qtyInput.value = qty(); });
+
     const setStatus = (text, kind) => {
       status.textContent = text;
       status.className = `form-status ${kind ? `is-${kind}` : ''}`;
     };
+    form.addEventListener('change', (e) => {
+      if (e.target === modelSelect) fillColors();
+      if (e.target === colorSelect) setColor(modelSelect.value, colorSelect.value);
+      if (e.target.name === 'extras') syncExtraButtons();
+      renderSummary();
+    });
     form.addEventListener('input', (e) => {
       if (e.target.getAttribute('aria-invalid') === 'true') e.target.removeAttribute('aria-invalid');
+      if (e.target === qtyInput) renderSummary();
     });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const data = Object.fromEntries(new FormData(form));
-      const nameOk = (data.name || '').trim().length > 1;
-      const phoneOk = (data.phone || '').replace(/\D/g, '').length >= 9;
+      const fd = new FormData(form);
+      const name = (fd.get('name') || '').trim();
+      const phone = (fd.get('phone') || '').trim();
+      const nameOk = name.length > 1;
+      const phoneOk = phone.replace(/\D/g, '').length >= 9;
       if (!nameOk) form.elements.name.setAttribute('aria-invalid', 'true');
       if (!phoneOk) form.elements.phone.setAttribute('aria-invalid', 'true');
       if (!nameOk || !phoneOk) {
@@ -568,10 +1163,24 @@
         return;
       }
 
+      const q = quote();
+      const data = {
+        model: MODELS[q.model].name,
+        color: variantOf(q.model, fd.get('color')).name,
+        qty: q.n,
+        extras: q.extras.map((x) => EXTRAS[x].name).join(', '),
+        delivery: q.shipLabel,
+        total: `${q.from ? 'от ' : ''}${byn(q.total)}`,
+        name,
+        phone,
+        city: fd.get('city') || '',
+        comment: fd.get('comment') || '',
+      };
+
       const endpoint = form.dataset.endpoint || ORDER_ENDPOINT;
       if (!endpoint) {
         setStatus('Приём заявок через сайт ещё не подключён.', 'error');
-        console.warn('Gamakup: set ORDER_ENDPOINT in script.js or data-endpoint on #order-form.');
+        console.warn('Gamakup: set ORDER_ENDPOINT in script.js or data-endpoint on #order-form.', data);
         return;
       }
       const button = form.querySelector('button[type="submit"]');
@@ -585,6 +1194,9 @@
         });
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
+        fillColors();
+        syncExtraButtons();
+        renderSummary();
         setStatus('Заявка отправлена. Перезвоним в течение рабочего дня.', 'ok');
       } catch {
         setStatus('Заявка не отправилась. Проверьте интернет и отправьте ещё раз.', 'error');
@@ -592,5 +1204,44 @@
         button.disabled = false;
       }
     });
+  }
+
+  /* ---------- Header: hairline once the page is scrolled ---------- */
+  if (headerEl) {
+    const onScroll = () => headerEl.classList.toggle('is-scrolled', window.scrollY > 4);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* ---------- Mobile menu ---------- */
+  const header = document.querySelector('.site-header');
+  const menuBtn = document.querySelector('.menu-toggle');
+  const nav = document.getElementById('site-nav');
+  if (header && menuBtn && nav) {
+    const setOpen = (open) => {
+      header.classList.toggle('is-open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+    };
+    menuBtn.addEventListener('click', () => setOpen(menuBtn.getAttribute('aria-expanded') !== 'true'));
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && header.classList.contains('is-open')) { setOpen(false); menuBtn.focus(); }
+    });
+    document.addEventListener('click', (e) => { if (!header.contains(e.target)) setOpen(false); });
+  }
+
+  /* ---------- Highlight the section in view ---------- */
+  if (nav && 'IntersectionObserver' in window) {
+    const links = new Map([...nav.querySelectorAll('a[href^="#"]')].map((a) => [a.getAttribute('href').slice(1), a]));
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        links.forEach((a) => a.removeAttribute('aria-current'));
+        const a = links.get(en.target.id);
+        if (a) a.setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    // watch every section, so ones without a nav link clear the highlight
+    document.querySelectorAll('main > section').forEach((sec) => spy.observe(sec));
   }
 })();
