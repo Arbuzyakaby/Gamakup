@@ -97,10 +97,11 @@ legend { padding: 0; }
   position: sticky; top: 0; z-index: 20;
   display: flex; align-items: center; gap: 32px;
   padding: 12px var(--gutter);
-  background: color-mix(in srgb, var(--celadon) 88%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: var(--celadon);
+  box-shadow: 0 1px 0 transparent;
+  transition: box-shadow .2s ease;
 }
+.site-header.is-scrolled { box-shadow: 0 1px 0 var(--celadon-deep); }
 .brand {
   display: inline-flex; align-items: center; gap: 12px;
   font: 600 1.25rem/1 var(--display); text-decoration: none;

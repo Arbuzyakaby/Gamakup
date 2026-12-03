@@ -564,7 +564,8 @@
   });
 
   const tabs = [...document.querySelectorAll('.tab')];
-  const select = (tab, { focus = false, updateHash = true } = {}) => {
+  const headerEl = document.querySelector('.site-header');
+  const select = (tab, { focus = false, updateHash = true, reveal = false } = {}) => {
     tabs.forEach((t) => {
       const on = t === tab;
       t.setAttribute('aria-selected', String(on));
@@ -578,6 +579,11 @@
         panel.classList.add('is-entering');
         const h = modelHammocks[t.dataset.model];
         if (h && !reduceMotion.matches) h.kick();
+        // the drawing is at the top of the card: if it's under the header, bring it back into view
+        const headerBottom = headerEl ? headerEl.getBoundingClientRect().bottom : 0;
+        if (reveal && panel.getBoundingClientRect().top < headerBottom) {
+          panel.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+        }
       }
     });
     if (focus) {
@@ -587,16 +593,16 @@
     if (updateHash && history.replaceState) history.replaceState(null, '', `#model-${tab.dataset.model}`);
   };
   tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('click', () => select(tab, { reveal: true }));
     tab.addEventListener('keydown', (e) => {
       const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
       if (e.key in keys) {
         e.preventDefault();
-        select(tabs[(i + keys[e.key] + tabs.length) % tabs.length], { focus: true });
+        select(tabs[(i + keys[e.key] + tabs.length) % tabs.length], { focus: true, reveal: true });
       } else if (e.key === 'Home') {
-        e.preventDefault(); select(tabs[0], { focus: true });
+        e.preventDefault(); select(tabs[0], { focus: true, reveal: true });
       } else if (e.key === 'End') {
-        e.preventDefault(); select(tabs[tabs.length - 1], { focus: true });
+        e.preventDefault(); select(tabs[tabs.length - 1], { focus: true, reveal: true });
       }
     });
   });
@@ -1172,6 +1178,13 @@
         button.disabled = false;
       }
     });
+  }
+
+  /* ---------- Header: hairline once the page is scrolled ---------- */
+  if (headerEl) {
+    const onScroll = () => headerEl.classList.toggle('is-scrolled', window.scrollY > 4);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }
 
   /* ---------- Mobile menu ---------- */
