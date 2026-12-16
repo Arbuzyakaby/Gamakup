@@ -448,6 +448,26 @@
       },
       style: { cord: C.indigoSoft, edge: C.indigo, ring: C.indigo, frame: C.lotus, shadowOpacity: 0.08 },
     },
+    dalat: {
+      layout: modelLayout({ sag: 0.28 * 360, width: 0.32 * 360, y0: 0.22 * 360, y1: 0.22 * 360 }),
+      style: {
+        barsOn: true, bars: C.wood, cord: C.cottonDark, edge: C.cottonDark, ring: C.wood, rope: C.cottonDark, ropeWidth: 1.5,
+        persp: 0.86, depth: 0.12,
+        bands: [
+          { c: C.cottonDark, f: 0.15 }, { c: C.turmeric, f: 1.4 }, { c: C.linen, f: 0.18 }, { c: C.turmeric, f: 1.4 },
+          { c: C.linen, f: 0.18 }, { c: C.turmeric, f: 1.4 }, { c: C.cottonDark, f: 0.15 },
+        ],
+        thread: C.cottonDark, threads: [0.22, 0.44, 0.56, 0.78],
+      },
+    },
+    phuquoc: {
+      layout: modelLayout({ sag: 0.34 * 360, width: 0.35 * 360 }),
+      style: {
+        cord: C.jade, edge: C.turmeric, ring: C.indigo, rope: C.indigoSoft, ropeWidth: 1.2, tassel: 0,
+        persp: 0.78, depth: 0.14,
+        bands: [{ c: C.turmeric, f: 0.35 }, { c: C.jade, f: 2.6 }, { c: C.turmeric, f: 0.35 }],
+      },
+    },
   };
 
   /* ---------- Model data ----------
@@ -467,6 +487,10 @@
       why: 'Своя стойка: деревья и крюки не нужны, хватит места на балконе.' },
     naroch: { name: 'Нарочь', kind: 'Сделан во Вьетнаме специально для Беларуси', price: 279, length: 300, load: 180, drop: 0.28, hang: [3.2, 3.8],
       why: 'Москитная сетка в комплекте и пропитка от росы — для озёр и леса.' },
+    dalat: { name: 'Далат', kind: 'Стёганый гамак с планками и подушкой', price: 259, length: 310, load: 190, drop: 0.22, hang: [3.4, 4],
+      why: 'Двухслойная стёжка не продувает снизу — тепло даже прохладным вечером.' },
+    phuquoc: { name: 'Фукуок', kind: 'Ультралёгкий походный из рипстопа', price: 149, length: 280, load: 170, drop: 0.3, hang: [2.9, 3.6],
+      why: 'Весит 600\u00a0г и складывается в мешочек размером с кружку.' },
   };
 
   const EXTRAS = {
@@ -515,6 +539,20 @@
         style: { edge: ink, tassel: ink, bands: recolor(STYLES.naroch.style.bands, { [C.cranberry]: ink }), ornament: { ...STYLES.naroch.style.ornament, c: ink } } },
       { id: 'redblack', name: 'Красный с чёрным', swatch: [ink, C.cranberry, C.linen],
         style: { edge: ink, bands: recolor(STYLES.naroch.style.bands, { [C.cranberry]: ink }) } },
+    ],
+    dalat: [
+      { id: 'turmeric', name: 'Куркума', swatch: [C.turmeric, C.linen], style: {} },
+      { id: 'jade', name: 'Нефрит', swatch: [C.jade, C.linen],
+        style: { bands: recolor(STYLES.dalat.style.bands, { [C.turmeric]: C.jade }) } },
+      { id: 'indigo', name: 'Индиго', swatch: [C.indigo, C.linen],
+        style: { bands: recolor(STYLES.dalat.style.bands, { [C.turmeric]: C.indigo }), thread: C.linen } },
+    ],
+    phuquoc: [
+      { id: 'jade', name: 'Нефрит и куркума', swatch: [C.jade, C.turmeric], style: {} },
+      { id: 'indigo', name: 'Индиго и лотос', swatch: [C.indigo, C.lotus],
+        style: { cord: C.indigo, edge: C.lotus, bands: recolor(STYLES.phuquoc.style.bands, { [C.jade]: C.indigo, [C.turmeric]: C.lotus }) } },
+      { id: 'lotus', name: 'Лотос и песок', swatch: [C.lotus, C.linen],
+        style: { cord: C.lotus, edge: C.cottonDark, bands: recolor(STYLES.phuquoc.style.bands, { [C.jade]: C.lotus, [C.turmeric]: C.linen }) } },
     ],
   };
   const chosenColor = Object.fromEntries(Object.keys(VARIANTS).map((m) => [m, VARIANTS[m][0].id]));
@@ -590,6 +628,9 @@
         const headerBottom = headerEl ? headerEl.getBoundingClientRect().bottom : 0;
         if (reveal && panel.getBoundingClientRect().top < headerBottom) {
           panel.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+        }
+        if (tablist && tablist.getAttribute('aria-orientation') === 'horizontal') {
+          tab.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
         }
       }
     });
@@ -687,26 +728,26 @@
     {
       q: 'Где будете отдыхать?',
       options: [
-        { label: 'В саду или на даче', note: 'Есть деревья или столбы', score: { mekong: 2, hoian: 2, sapa: 2, naroch: 1, halong: 1 } },
+        { label: 'В саду или на даче', note: 'Есть деревья или столбы', score: { mekong: 2, hoian: 2, sapa: 2, dalat: 2, naroch: 1, halong: 1 } },
         { label: 'На балконе или в квартире', note: 'Деревьев нет', score: { hanoi: 5, mekong: 1, hoian: 1 }, needsHooks: true },
-        { label: 'На природе', note: 'Лес, озеро, поход', score: { naroch: 3, halong: 3, mekong: 1 } },
-        { label: 'На веранде или в беседке', note: 'Под крышей', score: { hoian: 2, sapa: 2, mekong: 1, hanoi: 1 } },
+        { label: 'На природе', note: 'Лес, озеро, поход', score: { naroch: 3, halong: 3, phuquoc: 4, mekong: 1 } },
+        { label: 'На веранде или в беседке', note: 'Под крышей', score: { hoian: 2, sapa: 2, dalat: 3, mekong: 1, hanoi: 1 } },
       ],
     },
     {
       q: 'Сколько человек будет лежать?',
       options: [
-        { label: 'Один', note: 'Только я', score: { mekong: 1, halong: 1, hanoi: 1 } },
-        { label: 'Двое', note: 'Или взрослый с ребёнком', score: { hoian: 3, sapa: 3, naroch: 1 }, exclude: ['mekong', 'halong', 'hanoi'] },
+        { label: 'Один', note: 'Только я', score: { mekong: 1, halong: 1, phuquoc: 2, hanoi: 1 } },
+        { label: 'Двое', note: 'Или взрослый с ребёнком', score: { hoian: 3, sapa: 3, dalat: 2, naroch: 1 }, exclude: ['mekong', 'halong', 'hanoi', 'phuquoc'] },
       ],
     },
     {
       q: 'Что для вас важнее всего?',
       options: [
-        { label: 'Прохлада', note: 'Чтобы не было жарко', score: { mekong: 3, halong: 2, hanoi: 1 } },
-        { label: 'Мягкость', note: 'Чтобы было как в коконе', score: { hoian: 3, naroch: 2, mekong: 1 } },
-        { label: 'Не бояться погоды', note: 'Дождь, роса, солнце', score: { halong: 3, naroch: 2, hanoi: 1 } },
-        { label: 'Лежать ровно', note: 'Читать, работать с ноутбуком', score: { sapa: 4, hanoi: 1 } },
+        { label: 'Прохлада', note: 'Чтобы не было жарко', score: { mekong: 3, halong: 2, phuquoc: 2, hanoi: 1 } },
+        { label: 'Мягкость и тепло', note: 'Как в коконе или на матрасе', score: { dalat: 4, hoian: 3, naroch: 2, mekong: 1 } },
+        { label: 'Не бояться погоды и веса', note: 'Дождь, роса, компактный рюкзак', score: { phuquoc: 4, halong: 3, naroch: 2, hanoi: 1 } },
+        { label: 'Лежать ровно', note: 'Читать, работать с ноутбуком', score: { sapa: 4, dalat: 3, hanoi: 1 } },
       ],
     },
     {
@@ -732,7 +773,7 @@
     };
 
     /* Scores rank the models; budget and "two people" are hard limits.
-       If the limits leave fewer than two models, the closest ones fill in. */
+       If the limits leave nothing, fall back to the top-scoring model. */
     const rank = () => {
       const score = Object.fromEntries(Object.keys(MODELS).map((m) => [m, 0]));
       const out = new Set();
